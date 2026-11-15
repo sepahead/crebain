@@ -1,7 +1,7 @@
 # NEST controller for the NCP 2 loop
 
 `nest_controller.py` is a `crebain.controller` owner whose controller is a spiking network in NEST.
-It lets neural networks fly CREBAIN's simulated drones through the [NCP 2 closed loop](../../docs/NATIVE_NCP_SIMULATION.md): one network with one drone, or several networks with several drones in several worlds.
+It lets spiking controllers in NEST fly CREBAIN's simulated drones through the [NCP 2 closed loop](../../docs/NATIVE_NCP_SIMULATION.md): one network with one drone, or several networks with several drones in several worlds.
 It serves one NCP 2 session on its standard input and output.
 
 ![NCP 2 closed loop of controllers and worlds](../../assets/diagrams/native-ncp-simulation.svg)
