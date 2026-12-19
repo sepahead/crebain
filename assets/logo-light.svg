@@ -101,7 +101,7 @@
       <path d="M142 149H149V142"/>
     </g>
     <path d="M158 90A68 68 0 0 1 90 158" stroke="url(#crebain-reticle-shadow)" stroke-width="4.6"/>
-    <path d="M90 152V165 M152 90H165 M142 149H149V142" stroke="url(#crebain-reticle-shadow)" stroke-width="2.3"/>
+    <path d="M90 152V165 M152 90H165" stroke="url(#crebain-reticle-shadow)" stroke-width="2.3"/>
     <circle cx="53" cy="147" r="4.8" fill="#526b62" stroke="#0b1621" stroke-width="1.8"/>
   </g>
 
