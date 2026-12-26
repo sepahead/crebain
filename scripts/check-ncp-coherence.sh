@@ -263,8 +263,8 @@ native_rev="$(cargo_field "$native_line" rev)"
 native_version="$(cargo_field "$native_line" version)"
 [[ "$native_rev" =~ ^[0-9a-f]{40}$ ]] \
   || die "native NCP 2 core revision must contain 40 lowercase hex characters"
-[[ "$native_version" =~ ^=([0-9]+\.[0-9]+\.[0-9]+)$ ]] \
-  || die "native NCP 2 core version must be an exact stable =MAJOR.MINOR.PATCH"
+[[ "$native_version" =~ ^=([0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?)$ ]] \
+  || die "native NCP 2 core version must be an exact =MAJOR.MINOR.PATCH or release candidate"
 native_version="${native_version#=}"
 native_source="$(single_value 'native NCP 2 core lock source' "$(lock_source sepahead-ncp-core "$REPO_ROOT/$native_lock")")"
 [[ "$native_source" == "git+https://github.com/sepahead/NCP?rev=$native_rev#$native_rev" ]] \
@@ -279,7 +279,7 @@ native_locked_version="$(single_value 'native NCP 2 core lock version' "$(awk '
 [[ "$native_locked_version" == "$native_version" ]] \
   || die "native NCP 2 core lock version differs from its exact manifest version"
 native_marker="$(single_value 'native NCP 2 documentation marker' "$(sed -nE \
-  's/^<!-- ncp2-pin: ([0-9]+\.[0-9]+\.[0-9]+ [0-9a-f]{40}) -->$/\1/p' \
+  's/^<!-- ncp2-pin: ([0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)? [0-9a-f]{40}) -->$/\1/p' \
   "$REPO_ROOT/$native_doc")")"
 [[ "$native_marker" == "$native_version $native_rev" ]] \
   || die "native NCP 2 documentation marker differs from its exact manifest pin"

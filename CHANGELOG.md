@@ -9,6 +9,13 @@ README and treated as unverified until measured on target hardware.
 
 ## [Unreleased]
 
+### Changed
+
+- `src-tauri/crates/ncp-simulation` moves its NCP 2 core pin from `sepahead-ncp-core` `2.0.0` at
+  `2e24ef5` (specification revision 4) to `2.0.0-rc.7` at `51de40f4ba00d39da3d9f55898903bb7bde256dd`
+  (specification revision 7). `scripts/check-ncp-coherence.sh` accepts exact `=MAJOR.MINOR.PATCH`
+  or `=MAJOR.MINOR.PATCH-rc.N` pins for the native NCP 2 core.
+
 ### Security
 
 - `src-tauri/Cargo.lock` moves `quinn-udp` from 0.5.14 to 0.5.16 for RUSTSEC-2026-0538 (a receive

@@ -122,8 +122,8 @@ pub fn verify(dir: &Path) -> Result<Report, String> {
         &fs::read(dir.join("manifest.json")).map_err(|error| format!("manifest.json: {error}"))?,
     )
     .map_err(|error| format!("manifest.json: {error}"))?;
-    let body_identity = body_contract().identity;
-    let controller_identity = controller_contract().identity;
+    let body_identity = body_contract().identity().to_owned();
+    let controller_identity = controller_contract().identity().to_owned();
     if manifest.body_contract != body_identity
         || manifest.controller_contract != controller_identity
     {

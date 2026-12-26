@@ -123,7 +123,7 @@ sed -i.bak '/^ncp =/s/rev = "[0-9a-f]*"/rev = "de751d4"/' \
 expect_native_rejection native-short-revision 'native NCP 2 core revision must contain 40 lowercase hex characters'
 
 sed -i.bak '/^ncp =/s/version = "=/version = "/' "$FIXTURE_ROOT/$native_manifest"
-expect_native_rejection native-version-range 'native NCP 2 core version must be an exact stable =MAJOR.MINOR.PATCH'
+expect_native_rejection native-version-range 'native NCP 2 core version must be an exact =MAJOR.MINOR.PATCH or release candidate'
 
 sed -i.bak '/^ncp =/s/version = "=[^"]*"/version = "=99.0.0"/' "$FIXTURE_ROOT/$native_manifest"
 expect_native_rejection native-version-drift 'native NCP 2 core lock version differs from its exact manifest version'

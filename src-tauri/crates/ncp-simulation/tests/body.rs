@@ -504,7 +504,7 @@ fn a_repeated_request_advances_the_body_once() {
     let mut owner = Owner::new(contract.clone(), Body::default());
     let session = ncp::random_session();
     let decode = |bytes: &[u8]| ncp::decode(bytes.to_vec(), DEFAULT_BOUND).expect("decode");
-    let opened = decode(&owner.handle(frame(&session, 0, "open", None, json!({"application": BODY_APPLICATION, "contract": contract.identity, "bound": DEFAULT_BOUND}))).expect("open"));
+    let opened = decode(&owner.handle(frame(&session, 0, "open", None, json!({"application": BODY_APPLICATION, "contract": contract.identity(), "bound": DEFAULT_BOUND}))).expect("open"));
     let prepared = decode(
         &owner
             .handle(frame(

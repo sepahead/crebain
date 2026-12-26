@@ -239,11 +239,11 @@
     },
     {
       "path": "scripts/check-ncp-coherence.sh",
-      "sha256": "1f3330a28c10ee4554762cf839aa21234d25abddbabec605550085e878256521"
+      "sha256": "3b3d262e1408d28895063facaf87bdf2af68bdd13d6289df3ba84857c9603122"
     },
     {
       "path": "scripts/test-ncp-coherence.sh",
-      "sha256": "dbf8d57f293da54db210ee9de6a5430f4d49bb655e1cbd66eb986a3cc9564975"
+      "sha256": "f3e12177c75758cbd8a327da82d5e013c753e4e66628fa32d6b95bfdf1c3cbb7"
     },
     {
       "path": "scripts/check-ncp-headless-boundary.mjs",

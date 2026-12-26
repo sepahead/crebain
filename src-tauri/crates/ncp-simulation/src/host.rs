@@ -523,8 +523,8 @@ pub fn run(config: &LoopConfig, out: &Path) -> Result<Summary, String> {
     let manifest = Manifest {
         tick_ms: config.tick_ms,
         steps: config.steps,
-        body_contract: body.identity,
-        controller_contract: controller.identity,
+        body_contract: body.identity().to_owned(),
+        controller_contract: controller.identity().to_owned(),
         worlds: config
             .worlds
             .iter()
