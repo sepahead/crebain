@@ -135,7 +135,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "251917243dbaa1292f7dd3c9ceedf44e2f8d76764aa4dd3cae020f7f8d3aea36"
+      "sha256": "752a9f58ed881227bb7f56357d0a792010347214626628a52dd17cfcbd78ba3f"
     },
     {
       "path": "bun.lock",

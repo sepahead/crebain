@@ -19,11 +19,11 @@ Every session writes a transcript, and an offline check confirms each link of th
 ## Build and pin
 
 The package has a separate workspace and lockfile.
-It uses the NCP 2 Rust core, package `sepahead-ncp-core` (library `ncp`), version `=2.0.0-rc.7`, at the immutable NCP revision `51de40f4ba00d39da3d9f55898903bb7bde256dd`, which implements revision 7 of the NCP 2 specification.
+It uses the NCP 2 Rust core, package `sepahead-ncp-core` (library `ncp`), version `=2.0.0-rc.8`, at the immutable NCP revision `52716db0f7448b1caf7ddc1bb9ddd788d34f69a0`, which implements revision 8 of the NCP 2 specification.
 Its lockfile resolves that same public Git revision and version.
 The package does not permit a sibling path or a patch override.
 
-<!-- ncp2-pin: 2.0.0-rc.7 51de40f4ba00d39da3d9f55898903bb7bde256dd -->
+<!-- ncp2-pin: 2.0.0-rc.8 52716db0f7448b1caf7ddc1bb9ddd788d34f69a0 -->
 
 ```bash
 cargo build --locked --release \
@@ -90,7 +90,8 @@ A program name without a path is looked up next to `crebain-ncp-loop` first.
 
 In each step, the host first sends every controller its observation, and the controllers work at the same time.
 It then sends every world its accelerations and proposals.
-The order is the same in every run, so a repeated run gives the same results.
+The host keeps the declared order. Reproducible results also require deterministic controllers and worlds.
+A failed exchange can follow a start. Do not retry an uncertain step in another session.
 
 Each transcript records a request before the host sends it, so it holds every request that a world or a controller may have executed.
 The output directory receives one transcript for each session (`world-K.ncpt`, `controller-N.ncpt`), `manifest.json`, `trajectory.jsonl` with the true and the estimated positions of each step, and `summary.json` with the final distance of each drone from its target.
@@ -109,6 +110,9 @@ bun run validate:ncp-simulation
 ```
 
 The offline coherence check joins the native manifest, lock version, exact Git source, and documentation marker.
+It also checks the NEST controller's SDK selection with local fixtures. Use Python 3.11 or later.
+For actual controller and world sessions, run the [NEST check](../integrations/ncp2-nest-controller/README.md#run-it).
+That check requires the same NCP commit for the Python SDK and Rust core.
 It separately checks the wire-1.0 dependency pins of the application (the untagged 1.0.0-rc.1 candidate).
 The native aggregate checks formatting, release compilation, all-target tests, doctests, strict Clippy, and Rust documentation.
 Both `validate:all` and the existing Rust CI job invoke this aggregate.
@@ -129,3 +133,76 @@ The optional [NEST check](../integrations/ncp2-nest-controller/README.md) runs t
 These tests do not establish physical drones, physical safety, calibrated estimation, control performance beyond the stated runs, or installed interoperability with Engram.
 
 The previous native body used the NCP 1 local SDK (`ncp-local` 1.0.1) with the profile `crebain.local-kinematic-kalman.v1`; the Git history keeps it.
+
+## Optional routed simulation
+
+Use the [routed host](../integrations/ncp2-routes/routes.py) to combine counts from individual neurons or populations.
+It uses the NCP 2 topology scheduler and the same Rust `crebain.body` simulator.
+It has a separate plan, reducer, record format and verifier. It does not change `crebain-ncp-loop`.
+
+Select the [pinned SDK and NEST interpreter](../integrations/ncp2-nest-controller/README.md#run-it).
+Give both variables absolute paths. Build the native binaries as above before this offline run.
+Use a new output directory for each run.
+
+```sh
+export CREBAIN_NCP_PYTHON="$NCP_CHECKOUT/python"
+export CREBAIN_NEST_PYTHON="$PYTHON_WITH_NEST"
+r=integrations/ncp2-routes
+python3 -I -B "$r/routes.py" run "$r/examples/many-to-many.json" routed-run
+python3 -I -B "$r/routes.py" verify routed-run
+python3 -I -B "$r/test_routes.py"
+```
+
+### Select a plan
+
+| Example | What it exercises |
+| --- | --- |
+| [One to one](../integrations/ncp2-routes/examples/one-to-one.json) | Two neurons and their population drive two named axes on one drone. |
+| [One to many](../integrations/ncp2-routes/examples/one-to-many.json) | One kernel supplies three drones across two worlds. |
+| [Many to one](../integrations/ncp2-routes/examples/many-to-one.json) | Two kernels contribute to one drone, including the same part. |
+| [Many to many](../integrations/ncp2-routes/examples/many-to-many.json) | Two kernels, three networks and two worlds. Two networks share one kernel. |
+
+Edit the version 1 JSON plan. It contains data only, not commands, import paths or devices.
+Use 1–64 steps of 2–20 ms each. Select 1–4 scheduler workers and 1–128 routes.
+Give each kernel and world a unique NCP name. The plan supports up to four of each.
+
+- One private process owns each kernel. Only its main thread calls PyNEST.
+  Declare 1–16 populations per kernel and at most 64 neurons in total per kernel.
+  Each integer in `currents_pa` sets one neuron's bias in picoamperes, from 0 to 2000.
+- Each world has one body session and 1–3 drones in sorted ID order.
+  Set `start_m` in east, north, up order, with integer coordinates from −1000 to 1000 m.
+  Assign each part a unique name and a distinct drone and axis pair.
+  Parts name acceleration channels, not articulated mechanics. Unassigned axes receive zero intent.
+- A route selects a kernel, network, population and zero-based neuron index. Use `null` for the population total.
+  Name one destination world and part. Each declared population and part needs a route.
+  A neuron and its whole population are separate contributions if both appear in the plan.
+- Set `feedback` to `null` or select one world and part.
+  The source adds `round(-20 * v)` pA to each bias, limited to ±100 pA, with ties to even.
+  Here `v` is the selected estimated velocity component in m/s from the last complete observation.
+  The first input uses the prepared state. No extra feedback or drain step follows the last tick.
+
+### Check what moved
+
+The [source contract](../integrations/ncp2-routes/spikes.v1.json) uses independent `iaf_psc_alpha` cells with a 0.1 ms grid and 1 ms recorder delay.
+The source records the native sender IDs in population order and reports sorted spike times and senders.
+At simulated time `T` in microseconds, the completed interval is `(max(0, T - tick_us - 1000), T - 1000]`.
+Events after that interval wait for the next step. The last 1 ms remains unread.
+
+Each world gets one [local reduction](../integrations/ncp2-routes/reducer.v1.json) after all source replies pass.
+For each route in declaration order, add `gain * count` to the part's sum, starting at zero.
+`gain` is an integer from −5000 to 5000 in mm/s² per spike. Clamp after each addition to ±5000 mm/s².
+Convert to m/s². Supply one proposal response identity for all drones and advance the body once.
+
+For example, a first window of `(0, 19000]` µs with neuron counts `[0, 3]` gives a population total of 3.
+The one-to-one plan proposes `[3, 0.75, 0]` m/s². Swapping the neurons preserves the total but changes the first axis to −0.3 m/s².
+This synthetic policy does not model a flight controller, a real robot or an Engram network.
+
+The host saves the plan, run manifest, per-session transcripts and `ticks.jsonl` in owner order.
+The record separates proposed response identity, accepted intent, reported output, saturation and observation.
+The host checks child cleanup and records `closed.json` before replay. Replay needs the same SDK and contracts but does not run NEST.
+It checks source windows, sender identities, feedback links, ordered reductions and body receipts.
+This checks internal consistency, not the authenticity of unsigned records or an independent physics calculation.
+
+If any outcome is missing or unusable, stop. Peers in the same wave can already have advanced.
+An `UNKNOWN` outcome does not permit retry. An incomplete directory is diagnostic evidence, not a checkpoint.
+A new run does not undo an old start. There is no distributed rollback or physical authority.

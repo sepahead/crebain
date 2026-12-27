@@ -1,0 +1,21 @@
+{
+  "ncp_contract": 1,
+  "application": "crebain.routes.spikes",
+  "version": "1",
+  "description": "One private PyNEST kernel, 100 us resolution, 1000 us recorder lag. One run only.",
+  "operations": {
+    "prepare": {
+      "request": "Plan identity, kernel with ordered populations and per-neuron currents in pA, tick_us, steps.",
+      "result": "Kernel ID, NEST version and ordered native sender IDs per population."
+    },
+    "step": {
+      "request": "Next tick with optional prior world receipt and signed feedback in pA.",
+      "result": "Kernel, tick, executed_us, start_us, end_us, sorted [time_us, sender] events in (start_us, end_us]."
+    },
+    "finish": {
+      "request": "Completed step count.",
+      "result": "Step count and unread tail in us. No extra simulation step."
+    }
+  },
+  "streams": {}
+}

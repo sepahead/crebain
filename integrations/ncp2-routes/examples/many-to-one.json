@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "steps": 4,
+  "tick_ms": 20,
+  "workers": 2,
+  "kernels": [
+    {
+      "id": "ka",
+      "feedback": {
+        "world": "east",
+        "part": "wrist"
+      },
+      "populations": [
+        {
+          "network": "drive",
+          "name": "motor",
+          "currents_pa": [0, 1200]
+        }
+      ]
+    },
+    {
+      "id": "kb",
+      "feedback": {
+        "world": "east",
+        "part": "elbow"
+      },
+      "populations": [
+        {
+          "network": "brake",
+          "name": "motor",
+          "currents_pa": [900, 600]
+        }
+      ]
+    }
+  ],
+  "worlds": [
+    {
+      "id": "east",
+      "drones": [
+        {
+          "id": "alpha",
+          "start_m": [0, 0, 5]
+        }
+      ],
+      "parts": [
+        {
+          "name": "wrist",
+          "drone": "alpha",
+          "axis": "x"
+        },
+        {
+          "name": "elbow",
+          "drone": "alpha",
+          "axis": "y"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "kernel": "kb",
+      "network": "brake",
+      "population": "motor",
+      "neuron": null,
+      "world": "east",
+      "part": "wrist",
+      "gain": -1000
+    },
+    {
+      "kernel": "kb",
+      "network": "brake",
+      "population": "motor",
+      "neuron": 0,
+      "world": "east",
+      "part": "elbow",
+      "gain": 200
+    },
+    {
+      "kernel": "ka",
+      "network": "drive",
+      "population": "motor",
+      "neuron": 0,
+      "world": "east",
+      "part": "wrist",
+      "gain": -100
+    },
+    {
+      "kernel": "ka",
+      "network": "drive",
+      "population": "motor",
+      "neuron": 1,
+      "world": "east",
+      "part": "wrist",
+      "gain": 1000
+    },
+    {
+      "kernel": "ka",
+      "network": "drive",
+      "population": "motor",
+      "neuron": null,
+      "world": "east",
+      "part": "elbow",
+      "gain": 250
+    }
+  ]
+}

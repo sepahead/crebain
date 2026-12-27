@@ -174,23 +174,21 @@ CREBAIN supplies the selected simulated world and sensors.
 Prisoma can supply experiment analysis or recording; Galadriel can provide optional sensor-tampering diagnostics.
 Current native cases use explicit network and scene inputs. They do not establish automatic reproduction of an arbitrary paper.
 
-### Separate scalar reference
+### NCP 2 simulation and closed loop
 
-![Separate local NCP body with retained results and actual innovation evidence](assets/diagrams/native-ncp-simulation.svg)
+![CREBAIN loop host with NCP 2 controller and world sessions](assets/diagrams/native-ncp-simulation.svg)
 
-Text alternative: A supervisor installs one immutable local binding and plan.
-The body validates each retained neural response against its own source snapshot.
-It advances the kinematic and Kalman kernel once, then retains the exact result until acknowledgement.
-A failure after execution retires the generation.
-This process provides no physical command authority.
+Text alternative: The host sends the latest observation to each controller.
+Each world receives the resulting accelerations, the controller response identities and the prior state digest.
+The verifier checks these links in the transcripts. The simulation has no physical command authority.
 
 [Open the original SVG](https://raw.githubusercontent.com/sepahead/crebain/main/assets/diagrams/native-ncp-simulation.svg)
 · [Build and use the native body](docs/NATIVE_NCP_SIMULATION.md)
 
-The native package pins public `ncp-local` version `1.0.1` at immutable revision `99e9adce147fe5bc770d2dcfe5f21cbd2274efeb`, the tag `sdk-v1.0.1`.
-It uses inherited standard input/output and opens no network listener.
-Its current application profile, `crebain.local-kinematic-kalman.v1`, requires the exact retained neural response at each step.
-This application contract does not yet offer arbitrary body-only, body-plus-monitor, or body-plus-capture runs.
+The native loop pins `sepahead-ncp-core` at an exact public NCP 2 revision.
+The [NEST controller](integrations/ncp2-nest-controller/README.md) uses `sepahead-ncp` from the same checkout revision.
+Each controller flies one or more drones in one world. Each drone has one controller.
+The earlier `ncp-local` 1.0.1 body is historical. The separate sensor and city applications still use the NCP 1 local SDK.
 
 Engram can provide neural control, Galadriel can assess compatible diagnostics, and Prisoma can own capture or experiment analysis.
 Each composition needs its own exact application and evidence contract.

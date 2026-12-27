@@ -106,13 +106,13 @@ Raw modality output does not qualify fusion, tampering detection, or a completed
 | Surface | Boundary to preserve |
 | --- | --- |
 | Native city environment | Standalone, 1–256 admitted drones; no installed desktop/NCP environment profile |
-| `crates/ncp-simulation` | Separate workspace, exact public `ncp-local` pin, 1–3-entity local kinematic/Kalman body |
+| `crates/ncp-simulation` | Separate workspace, exact public NCP 2 core pin, 1–3 drones per world, checked controller replies |
 | `crates/managed-simulation` | Host API 2.0, 1–3 simulator channels, independent fusion lanes; no NCP/Tauri/network/artifact/plant dependency |
 | `crates/ncp-headless` | Separate opt-in wire-1.0 perception process (lifecycle closed under the 1.0 candidate); no translator or generic command capability |
 | `src-tauri/src/ncp` | Off-by-default retained adapter; Tauri commands remain unregistered |
 | `crates/plant-authority` | Inert, dependency-free, unwired foundation; no vehicle write or authority chain |
 
-The native local body verifies the full retained neural response against its own source snapshot.
+The NCP 2 body checks the tick and prior state digest. The loop verifier checks controller responses against recorded observations.
 Preserve proposed acceleration, applied acceleration, saturation, availability, and genuine innovation provenance separately.
 Clear missing innovation evidence each step. Birth or absence cannot become a numeric zero-NIS observation.
 Zero acceleration permits existing velocity to continue.
@@ -175,12 +175,13 @@ Do not rewrite dependency policy or upgrade tools to bypass a failing gate.
 | Change | Applicable checks |
 | --- | --- |
 | Documentation only | `bun run check:docs-visuals`, formatting, `git diff --check`; exercise changed command/status contracts |
-| NCP manifests, locks, or normative prose | `bun run check:ncp-coherence`; native package changes also require `bun run validate:ncp-simulation` |
+| NCP manifests, locks, SDK selection, or normative prose | `bun run check:ncp-coherence`; native package changes also require `bun run validate:ncp-simulation` |
 | Frontend behavior | `bun run validate` |
 | Native environment, dynamics, Rust, IPC, transport, models, scenes, fusion, or cross-cutting behavior | `bun run validate:all` |
 | Optional typed sensor application, bridge, Python reader, or construction workflow | `bun run validate:with-ncp-sensors` with an explicitly selected `CREBAIN_SENSOR_NCP_SOURCE`; read the [owning contract](integrations/ncp-force-ground-sensors/README.md) |
 | Separate typed city application or city reader | `bun run validate:with-ncp-city` with the same explicit dependency; read the [city contract](integrations/ncp-force-city-sources/README.md) |
 | NEST controller of the NCP 2 loop | `bun run validate:ncp2-nest` with explicitly selected `CREBAIN_NCP_PYTHON` and `CREBAIN_NEST_PYTHON`; read the [NEST controller](integrations/ncp2-nest-controller/README.md) |
+| Optional routed simulation | `python3 -I -B integrations/ncp2-routes/test_routes.py` with the [selected SDK and PyNEST](docs/NATIVE_NCP_SIMULATION.md#optional-routed-simulation) |
 | Responsive UI or production graphics/bundle changes | Applicable source gate plus `bun run check:bundle` and `bun run test:responsive` |
 | Installed, scientific, performance, or release claim | Every applicable target/runtime/model/receipt gate in [Release acceptance](docs/RELEASE_ACCEPTANCE.md) |
 

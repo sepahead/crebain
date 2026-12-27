@@ -37,7 +37,7 @@
     "check:bundle-tool": "node scripts/test-check-bundle-size.mjs",
     "check:docs-visuals": "node scripts/verify-markdown-visual-coverage.mjs && node scripts/test-markdown-visual-coverage.mjs",
     "check:agent-index": "python3 scripts/check_agent_index.py",
-    "check:ncp-coherence": "scripts/check-ncp-coherence.sh && scripts/test-ncp-coherence.sh",
+    "check:ncp-coherence": "scripts/check-ncp-coherence.sh && scripts/test-ncp-coherence.sh && python3 -I -B integrations/ncp2-nest-controller/test_sdk_source.py",
     "check:ncp-headless-boundary": "node scripts/check-ncp-headless-boundary.mjs && node scripts/test-ncp-headless-boundary.mjs",
     "check:phase0-baseline": "node scripts/verify-phase0-baseline.mjs && node scripts/test-phase0-baseline.mjs",
     "check:product-profiles": "node scripts/verify-product-profiles.mjs && node scripts/test-product-profiles.mjs",

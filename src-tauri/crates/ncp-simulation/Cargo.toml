@@ -26,7 +26,7 @@ path = "src/bin/loop.rs"
 
 [dependencies]
 crebain-managed-simulation = { path = "../managed-simulation" }
-ncp = { package = "sepahead-ncp-core", git = "https://github.com/sepahead/NCP", rev = "51de40f4ba00d39da3d9f55898903bb7bde256dd", version = "=2.0.0-rc.7" }
+ncp = { package = "sepahead-ncp-core", git = "https://github.com/sepahead/NCP", rev = "52716db0f7448b1caf7ddc1bb9ddd788d34f69a0", version = "=2.0.0-rc.8" }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 

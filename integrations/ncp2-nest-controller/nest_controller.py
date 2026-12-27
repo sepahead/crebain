@@ -22,7 +22,7 @@ state from step to step.
 This is a minimal spiking controller that puts a neural network into the loop. It is not a model
 from Engram or from the literature, and it claims nothing about neural control.
 
-Requires NEST 3.10 (PyNEST) and the NCP 2 Python SDK (`sepahead-ncp`) on the module path.
+Requires PyNEST and the Python SDK from the NCP 2 checkout pinned by the native body.
 """
 
 from __future__ import annotations
@@ -33,9 +33,11 @@ import sys
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
-import ncp
-
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import sdk_source  # noqa: E402
+
+ncp = sdk_source.load_sdk()
 CONTRACT = HERE.parents[1] / "src-tauri" / "crates" / "ncp-simulation" / "contracts" / "crebain.controller.v1.json"
 MAX_ACCELERATION_MPS2 = 50.0
 
@@ -67,6 +69,7 @@ class NestNetwork:
         os.environ.setdefault("PYNEST_QUIET", "1")
         import nest  # imported here, after serve_stdio moved other output to standard error
 
+        sdk_source.require(nest.__version__ in sdk_source.NEST_VERSIONS, "unsupported PyNEST version")
         self.nest = nest
         nest.ResetKernel()
         nest.set_verbosity("M_ERROR")

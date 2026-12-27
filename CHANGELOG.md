@@ -11,6 +11,14 @@ README and treated as unverified until measured on target hardware.
 
 ### Changed
 
+- Pin the native simulation to `sepahead-ncp-core` `2.0.0-rc.8` at `52716db0f7448b1caf7ddc1bb9ddd788d34f69a0`.
+  The Python controller uses the matching `2.0.0rc8` sources. The separate desktop wire did not change.
+- Add optional, local NCP 2 routes for named neuron and population counts. Combine the contributions
+  before advancing each simulated body. A missing required reply stops further steps.
+- The NCP 2 NEST controller now checks its Python SDK against the native Cargo pin.
+  The loop check uses the actual Cargo artifacts and verifies opening identities and NEST versions.
+  The supported PyNEST versions are 3.10.0 and 3.11.0.
+
 - `src-tauri/crates/ncp-simulation` moves its NCP 2 core pin from `sepahead-ncp-core` `2.0.0` at
   `2e24ef5` (specification revision 4) to `2.0.0-rc.7` at `51de40f4ba00d39da3d9f55898903bb7bde256dd`
   (specification revision 7). `scripts/check-ncp-coherence.sh` accepts exact `=MAJOR.MINOR.PATCH`
@@ -37,6 +45,10 @@ README and treated as unverified until measured on target hardware.
   happy-dom 21.
 
 ### Added
+
+- Added an opt-in [routed simulation](docs/NATIVE_NCP_SIMULATION.md#optional-routed-simulation)
+  with PyNEST sender IDs, named simulation channels, one writer per kernel or world, and offline replay.
+  The existing NCP 2 closed-loop CLI and body contract are unchanged.
 
 - Added `agent-index.json`, a machine-readable index of the gates, generated,
   frozen, and shared artifacts, and ecosystem relations in `AGENTS.md`.

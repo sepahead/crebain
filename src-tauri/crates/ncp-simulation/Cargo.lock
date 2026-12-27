@@ -341,8 +341,8 @@ dependencies = [
 
 [[package]]
 name = "sepahead-ncp-core"
-version = "2.0.0-rc.7"
-source = "git+https://github.com/sepahead/NCP?rev=51de40f4ba00d39da3d9f55898903bb7bde256dd#51de40f4ba00d39da3d9f55898903bb7bde256dd"
+version = "2.0.0-rc.8"
+source = "git+https://github.com/sepahead/NCP?rev=52716db0f7448b1caf7ddc1bb9ddd788d34f69a0#52716db0f7448b1caf7ddc1bb9ddd788d34f69a0"
 dependencies = [
  "getrandom",
  "serde",

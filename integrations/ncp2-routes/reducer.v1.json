@@ -1,0 +1,13 @@
+{
+  "ncp_contract": 1,
+  "application": "crebain.routes.reducer",
+  "version": "1",
+  "description": "One pure local reducer for the declared parts in one simulated world. No actuator authority.",
+  "operations": {
+    "mix": {
+      "request": "Plan ID, world, tick, prior world reply and state digest, ordered [source response identity, count] per route.",
+      "result": "World and source state for this tick. Accumulate gain times count in route order, clamp each sum to +/-5000 mm/s^2, return all drone axes in m/s^2."
+    }
+  },
+  "streams": {}
+}

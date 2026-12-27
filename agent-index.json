@@ -44,7 +44,7 @@
     },
     {
       "id": "ncp-coherence",
-      "when": "NCP manifests, locks or normative prose change",
+      "when": "NCP manifests, locks, SDK selection or normative prose change",
       "command": "bun run check:ncp-coherence",
       "cost": "medium"
     },
@@ -62,8 +62,14 @@
     },
     {
       "id": "ncp2-nest",
-      "when": "the NEST controller or the NCP 2 loop changes, with NEST and the NCP 2 Python SDK selected",
+      "when": "the NEST controller or the NCP 2 loop changes, with NEST and the pinned NCP 2 Python checkout selected",
       "command": "bun run validate:ncp2-nest",
+      "cost": "medium"
+    },
+    {
+      "id": "ncp2-routes",
+      "when": "the optional routed simulator changes, with a pinned NCP 2 checkout and PyNEST selected",
+      "command": "python3 -I -B integrations/ncp2-routes/test_routes.py",
       "cost": "medium"
     }
   ],
@@ -101,7 +107,7 @@
   "ecosystem": [
     {
       "repository": "sepahead/NCP",
-      "relation": "the desktop adapter pins the wire 1.0.0-rc.1 candidate 2819dae; the native simulation and its closed loop pin the NCP 2 core 2.0.0-rc.7 at 51de40f (specification revision 7); the sensor applications use the NCP 1 local SDK 1.0.0"
+      "relation": "the desktop adapter pins the wire 1.0.0-rc.1 candidate 2819dae; the native simulation and its closed loop pin the NCP 2 core 2.0.0-rc.8 at 52716db (specification revision 8); the sensor applications use the NCP 1 local SDK 1.0.0"
     },
     { "repository": "sepahead/galadriel", "relation": "advisory producer and drone study fixture" },
     { "repository": "sepahead/Paper2Brain", "relation": "Engram embedding and shared host vector" },

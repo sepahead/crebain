@@ -47,8 +47,11 @@ It is not a model from Engram or from the literature, and it claims nothing abou
 
 ## Run it
 
-It needs NEST 3.10 (PyNEST) and the NCP 2 Python SDK, package `sepahead-ncp` (module `ncp`), on the module path.
-Name it in a loop configuration as the program of a controller, for example `"command": ["PYTHON", "integrations/ncp2-nest-controller/nest_controller.py"]`, where `PYTHON` has NEST, and give the loop `PYTHONPATH` for the SDK.
+Use Python 3.11 or later, PyNEST 3.10.0 or 3.11.0, Git and the pinned NCP checkout.
+Set `CREBAIN_NCP_PYTHON` to the `python` directory in that checkout.
+For a direct loop configuration, use `"command": ["PYTHON", "-I", "-B", "integrations/ncp2-nest-controller/nest_controller.py"]`.
+Replace `PYTHON` with the interpreter that has PyNEST.
+Without isolated mode, an existing `PYTHONPATH` selection still has to pass the same source checks.
 
 `check.py` runs the whole check:
 
@@ -57,9 +60,15 @@ CREBAIN_NCP_PYTHON=NCP_CHECKOUT/python CREBAIN_NEST_PYTHON=PYTHON_WITH_NEST bun 
 ```
 
 `NCP_CHECKOUT` is an NCP checkout at the revision that [the native simulation pins](../../docs/NATIVE_NCP_SIMULATION.md#build-and-pin).
+Before serving, the controller checks the commit, SDK files, package version and loaded `ncp` module.
+An installed wheel, a modified SDK or an already imported `ncp` package is not a substitute.
+Use a stable, trusted checkout and interpreter. These source checks do not authenticate a binary or a remote peer.
+
 The check first tests the controller's validation and readout with a stand-in network.
 It then builds the native programs and runs two loops of 600 steps of 20 ms: one network with one drone, and three networks with five drones in two worlds.
 Every drone must end within 0.1 m of its target, `crebain-ncp-loop verify` must accept the transcripts, and a second run of the first loop must give the same summary.
+The check runs the binaries that Cargo reports, including with a custom target directory.
+It checks both SDK implementation identifiers and contract identities in the recorded openings, and the NEST version in the controller summaries.
 With `--evidence DIR`, it writes the summaries, the verification reports, the trajectories, and the environment into a new directory.
 
 ## Results of 13 November 2026, NCP 2 revision 4

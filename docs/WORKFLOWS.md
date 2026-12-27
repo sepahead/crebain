@@ -386,7 +386,8 @@ There is no translator.
 The embedded interface creates no NCP control loop.
 Its [manifest](../integrations/engram/manifest.json) describes that retained boundary.
 
-The newer [local NCP body](NATIVE_NCP_SIMULATION.md) uses a separate package and immutable public `ncp-local` pin.
+The [native NCP 2 loop](NATIVE_NCP_SIMULATION.md) uses a separate workspace and pins `sepahead-ncp-core` to an exact public commit.
+The NEST controller uses the Python SDK from that same commit. The earlier `ncp-local` body is historical.
 That source component does not migrate the retained bridge or qualify an installed ecosystem release.
 
 ---
