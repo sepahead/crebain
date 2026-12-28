@@ -71,6 +71,12 @@
       "when": "the optional routed simulator changes, with a pinned NCP 2 checkout and PyNEST selected",
       "command": "python3 -I -B integrations/ncp2-routes/test_routes.py",
       "cost": "medium"
+    },
+    {
+      "id": "routed-export",
+      "when": "the routed table reader or its inputs change, with the same pinned SDK and PyNEST selection",
+      "command": "python3 -I -B integrations/ncp2-routes/test_export.py && python3 -O -I -B integrations/ncp2-routes/test_export.py",
+      "cost": "medium"
     }
   ],
   "generated": [
@@ -108,6 +114,10 @@
     {
       "repository": "sepahead/NCP",
       "relation": "the desktop adapter pins the wire 1.0.0-rc.1 candidate 2819dae; the native simulation and its closed loop pin the NCP 2 core 2.0.0-rc.8 at 52716db (specification revision 8); the sensor applications use the NCP 1 local SDK 1.0.0"
+    },
+    {
+      "repository": "sepahead/pid-rs",
+      "relation": "recovery analysis informed the offline routed table. The fusion study supplies data for separate analysis. No live estimator call is required."
     },
     { "repository": "sepahead/galadriel", "relation": "advisory producer and drone study fixture" },
     { "repository": "sepahead/Paper2Brain", "relation": "Engram embedding and shared host vector" },

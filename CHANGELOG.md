@@ -9,6 +9,13 @@ README and treated as unverified until measured on target hardware.
 
 ## [Unreleased]
 
+### Added
+
+- [Export and check](docs/NATIVE_NCP_SIMULATION.md#export-complete-rows-for-analysis) a complete table from a routed simulation.
+  This optional offline reader preserves run, plan, step and source identities. It checks every ordered contribution.
+  It also rejects an impossible speed limit flag or a changed actuator output for routed plan version 1.
+  The live simulation, message format and historical recordings are unchanged.
+
 ### Changed
 
 - Pin the native simulation to `sepahead-ncp-core` `2.0.0-rc.8` at `52716db0f7448b1caf7ddc1bb9ddd788d34f69a0`.

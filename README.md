@@ -185,6 +185,11 @@ The verifier checks these links in the transcripts. The simulation has no physic
 [Open the original SVG](https://raw.githubusercontent.com/sepahead/crebain/main/assets/diagrams/native-ncp-simulation.svg)
 · [Build and use the native body](docs/NATIVE_NCP_SIMULATION.md)
 
+For the [routed simulation](docs/NATIVE_NCP_SIMULATION.md#optional-routed-simulation), you can
+[export one checked row per step and part](docs/NATIVE_NCP_SIMULATION.md#export-complete-rows-for-analysis).
+Each row keeps the source counts in order, the requested acceleration and the recorded output.
+The reader refuses incomplete histories. Keep the original recording to check the table after transfer.
+
 The native loop pins `sepahead-ncp-core` at an exact public NCP 2 revision.
 The [NEST controller](integrations/ncp2-nest-controller/README.md) uses `sepahead-ncp` from the same checkout revision.
 Each controller flies one or more drones in one world. Each drone has one controller.

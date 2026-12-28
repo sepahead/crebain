@@ -182,6 +182,7 @@ Do not rewrite dependency policy or upgrade tools to bypass a failing gate.
 | Separate typed city application or city reader | `bun run validate:with-ncp-city` with the same explicit dependency; read the [city contract](integrations/ncp-force-city-sources/README.md) |
 | NEST controller of the NCP 2 loop | `bun run validate:ncp2-nest` with explicitly selected `CREBAIN_NCP_PYTHON` and `CREBAIN_NEST_PYTHON`; read the [NEST controller](integrations/ncp2-nest-controller/README.md) |
 | Optional routed simulation | `python3 -I -B integrations/ncp2-routes/test_routes.py` with the [selected SDK and PyNEST](docs/NATIVE_NCP_SIMULATION.md#optional-routed-simulation) |
+| [Routed export](docs/NATIVE_NCP_SIMULATION.md#export-complete-rows-for-analysis) or its recording inputs | Also run `python3 -I -B integrations/ncp2-routes/test_export.py` with the same selection. Repeat with `-O`. |
 | Responsive UI or production graphics/bundle changes | Applicable source gate plus `bun run check:bundle` and `bun run test:responsive` |
 | Installed, scientific, performance, or release claim | Every applicable target/runtime/model/receipt gate in [Release acceptance](docs/RELEASE_ACCEPTANCE.md) |
 

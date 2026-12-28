@@ -206,3 +206,129 @@ This checks internal consistency, not the authenticity of unsigned records or an
 If any outcome is missing or unusable, stop. Peers in the same wave can already have advanced.
 An `UNKNOWN` outcome does not permit retry. An incomplete directory is diagnostic evidence, not a checkpoint.
 A new run does not undo an old start. There is no distributed rollback or physical authority.
+
+### Export complete rows for analysis
+
+Use [the offline reader](../integrations/ncp2-routes/export_rows.py) on a finished routed run.
+This is a way to answer one question. Which recorded spikes contributed to a particular request and what did the simulated body report?
+The reader accepts complete recordings only. The original files remain necessary for verification.
+It never runs a controller, a body or NEST.
+
+#### Why the step matters
+
+Consider the [many-to-many example](../integrations/ncp2-routes/examples/many-to-many.json).
+Both worlds have a part named `wrist`. In the east world it is the eastward acceleration channel of drone `alpha`.
+Two routes in the west world use the same drive neuron that contributes to this channel.
+They do not supply independent measurements.
+
+These are the first three steps observed with both supported NEST versions.
+A spike is a recorded firing event. The brake count sums the two brake neurons.
+Drive neuron 0 is silent here. Each of the two drive columns counts the spikes of drive neuron 1.
+
+| Step | Brake count | East drive count | West drive count | East request in m/s² |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 3 | 3 | 3 | 0 |
+| 2 | 5 | 4 | 4 | −1 |
+| 3 | 5 | 3 | 3 | −2 |
+
+For these steps the request in meters per second squared is the east drive count minus the brake count.
+For example, step 2 gives −5000, then −5000, then −1000 mm/s² after the three ordered additions.
+In general, use every route and limit the sum after each addition.
+
+Try two separate edits on paper. At step 2, replace both drive counts with their values from step 1.
+At step 3, replace only the request with its value from step 2.
+Without the step or an indication of the edit, both rows now read `5, 3, 3, −1`.
+No reader of just these four values can always choose the correct request.
+These edits are constructed examples. No such fault was observed on the live route.
+
+The [pid-rs recovery test](https://github.com/sepahead/pid-rs/blob/ffb2168bca9fc6683349d9621639403dee51800f/reading/decisions.md#when-can-the-target-survive-a-false-reading)
+informed the export design. Two explanations can conflict if they agree on all the fields that must remain correct under both explanations.
+For arbitrary replacement of one allowed group, check each pair of surviving sets, including a set paired with itself.
+For a restriction to earlier values, also check that each replacement actually exists, as above.
+The practical response here is to preserve the complete record and check it again.
+The reader needs no information estimate, additional command code or change to NCP.
+
+#### Create and check a table
+
+Use the same `CREBAIN_NCP_PYTHON` selection as for replay. Use Python 3.11 or later.
+Keep the recording and the program files stable. Use trusted local directories.
+Give a new output name outside the recording. Do not discard the original.
+
+```sh
+r=integrations/ncp2-routes
+python3 -I -B "$r/export_rows.py" export routed-run parts.jsonl
+python3 -I -B "$r/export_rows.py" check routed-run parts.jsonl
+```
+
+Success prints a single summary with the identifiers, source files, row count, contribution count and table digest.
+Each input file has a byte length and a SHA-256 digest. For stronger checks, save the summary separately when creating the table.
+Both commands accept `--run`, `--plan` and `--recording-sha256` to require the respective values of `run`, `plan` and `recording_sha256` from a trusted source.
+A different complete run can follow the same plan. The plan digest alone cannot distinguish it.
+
+The reader copies `plan.json`, `manifest.json`, `closed.json`, `ticks.jsonl` and exactly the required `.ncpt` files to a private directory.
+It rejects links in place of those files. Unrelated analysis files are outside the check.
+The reader replays the copy through closure. It uses the same bytes for the table.
+It compares the entire file on `check`, including types, field order, spaces and the last newline.
+The source digest also changes if only the spacing in the input plan changes.
+A digest can detect changed bytes given a trusted reference and collision resistance.
+The check does not authenticate unsigned files, detect a consistent replacement of all untrusted evidence, or certify real physics.
+
+On failure, do not use a partial recording or an earlier table as a replacement.
+The reader writes a complete temporary file, flushes it and creates a hard link at the new name.
+An existing destination or a file system without hard links makes publication fail.
+After any interrupted command, check any resulting file before use. There is no guarantee of survival across a system failure.
+
+#### Read one row
+
+Each line holds one JavaScript Object Notation (JSON) object in the format `crebain.routed-part.v1`.
+Keep the original file for comparisons. Data analysis can use a separate copy.
+Rows follow increasing step number, then world and part in plan order.
+The key within a recording is `tick`, `world` and `part` together. Check `run`, `plan` and `recording_sha256` before combining data.
+The four-step example has five parts and ten routes. This gives 20 rows and 40 contributions.
+
+| Fields | Meaning |
+| --- | --- |
+| `format`, `run`, `plan`, `nest`, `ncp_commit`, `recording_sha256` | Format, run identifier, normalized plan digest, recorded NEST version, protocol source revision and digest of the source file list. |
+| `tick`, `window_start_us`, `window_end_us`, `body_end_us` | Step from 1, source interval open on the left and closed on the right, and end of the body step. Times are simulated microseconds. |
+| `world`, `part`, `drone`, `axis` | Destination in this plan. The axes `x`, `y` and `z` mean east, north and up. |
+| `inputs` | All contributions to this part in route order, including observed zeros. Never fill a gap with the preceding value. |
+| `proposal`, `body_request`, `body_response`, `receipt`, `state_after` | Reduction response, body exchange, frame receipt and resulting state identities. A resulting state was unavailable when the request was made. |
+| `requested_mps2`, `applied_mps2`, `drone_saturated` | Requested component, recorded actuator output component, both in m/s², and the speed limit flag for the entire drone. |
+
+Each input identifies the zero-based `route_index` in the full plan, `kernel`, `network`, `population`, `neuron` and `source_response`.
+A `null` neuron selects the whole population. A neuron and its population may both contribute.
+Multiply `spikes` by `gain_mmps2_per_spike`. Add this to the previous sum for this part, starting from zero.
+`clipped` states whether limiting that addition changed the value. `sum_mmps2` gives the result after limiting.
+A clipped sum does not mean that the drone reached its speed limit.
+
+The reader also checks one property specific to routed plan version 1.
+Each drone starts from rest. There are no scheduled actuator faults.
+The maximum time is 64 steps of 0.020 s. Each acceleration component has magnitude at most 5 m/s².
+Thus each speed component has magnitude at most 6.4 m/s. The speed is at most √3 times this value, below 11.1 m/s.
+This leaves a large margin below the [kernel limit](../src-tauri/crates/managed-simulation/src/contract.rs) of 100 m/s.
+Without saturation the [kernel](../src-tauri/crates/managed-simulation/src/simulation.rs) returns the request unchanged.
+The reader requires equal vectors on all axes and a false flag for every drone.
+Do not apply this test to other profiles with different initial speeds, faults or durations.
+
+#### Cost and test scope
+
+For each step, count one row per declared part and one input per route.
+The limits give 2,304 rows and 8,192 contributions. There are at most 12 transcripts of 16 MiB each.
+The three small JSON inputs can use up to 64 KiB each. The journal budget is 64 KiB per planned step.
+The table limit is 16 MiB. Allow space for the private copy, table and decoded records.
+These bounds do not set a maximum for process memory or elapsed time.
+The check is offline and has no real-time deadline.
+
+Run [the export tests](../integrations/ncp2-routes/test_export.py) with both interpreters selected as for the route tests.
+
+```sh
+python3 -I -B integrations/ncp2-routes/test_export.py
+python3 -O -I -B integrations/ncp2-routes/test_export.py
+```
+
+The checks recount events by sender and compare every row with the reducer and body transcripts.
+They cover all four example topologies, the shortest interval and a 64-step case with 128 routes.
+They also challenge missing and mixed sessions, edits, publication failure and a competing writer.
+One test changes a decoded actuator output and the corresponding journal entry together.
+Agreement with the journal alone can accept this constructed mistake. The additional speed check rejects it.
+This test changes decoded data inside the test process. It does not show a failure of transmission or a live failure.
