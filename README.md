@@ -89,6 +89,8 @@ No model weights ship with CREBAIN.
 
 ![City state, actual observations, and independently reconstructed branches](assets/diagrams/native-environment.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/crebain/main/assets/figures/native-environment.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 Text alternative: One scene specifies city collision and visible surfaces.
 The CPU owner advances dynamics, acoustic history, and temperature at integer ticks.
 When cameras are selected, a private renderer returns actual RGB and thermal pixels.
@@ -177,6 +179,8 @@ Current native cases use explicit network and scene inputs. They do not establis
 ### NCP 2 simulation and closed loop
 
 ![CREBAIN loop host with NCP 2 controller and world sessions](assets/diagrams/native-ncp-simulation.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/crebain/main/assets/figures/native-ncp-simulation.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 Text alternative: The host sends the latest observation to each controller.
 Each world receives the resulting accelerations, the controller response identities and the prior state digest.

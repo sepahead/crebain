@@ -218,7 +218,13 @@ function collectDiagramAssets(
 }
 
 function adjacentTextAlternative(source, reference) {
-  const window = maskNonRenderedMarkdown(source).slice(reference.end, reference.end + 2000)
+  const window = maskNonRenderedMarkdown(source)
+    .slice(reference.end, reference.end + 2000)
+    .replace(/^\s*(?:<\/(?:p|div|figure)>\s*)*/i, '')
+    .replace(
+      /^(?:<p\b[^>]*>\s*)?<a\s+href="[^"]+"><img\s+src="(?:\.\.\/)*assets\/zoom\.svg"\s+alt="Zoom in"\s+width="100"\s+height="28"><\/a>(?:\s*<\/p>)?\s*/i,
+      ''
+    )
   const nextImage = window.search(/(?:<img\b|!\[)/i)
   const nextHeading = window.search(/\n#{1,6}\s+/)
   const boundaries = [nextImage, nextHeading].filter((index) => index >= 0)

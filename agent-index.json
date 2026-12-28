@@ -77,6 +77,12 @@
       "when": "the routed table reader or its inputs change, with the same pinned SDK and PyNEST selection",
       "command": "python3 -I -B integrations/ncp2-routes/test_export.py && python3 -O -I -B integrations/ncp2-routes/test_export.py",
       "cost": "medium"
+    },
+    {
+      "id": "zoom-figures",
+      "when": "README.md, a README figure source, assets/zoom.svg or assets/figures/ changes",
+      "command": "python3 -IBS scripts/zoom_figures.py --check",
+      "cost": "fast"
     }
   ],
   "generated": [
@@ -91,6 +97,10 @@
     {
       "path": "docs/baselines/ecosystem-baseline.json",
       "regenerate": "update the sha256 of each changed pinned file in crebain_configuration_artifacts; keep captured fields historical"
+    },
+    {
+      "path": "assets/figures/",
+      "regenerate": "python3 scripts/zoom_figures.py --write (needs rsvg-convert and Pillow); README zoom buttons open these opaque PNGs"
     }
   ],
   "frozen": [
