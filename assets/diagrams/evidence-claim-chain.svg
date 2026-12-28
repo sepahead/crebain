@@ -3,45 +3,45 @@
   <desc id="evidence-chain-desc">Eleven named evidence stages separate source existence, builds, tests, integration, transport, receiver validation, authorization, attempted application, FCU acceptance, observed effect, and safe-state evidence. Arrows mean that a stronger claim needs new evidence. No stage automatically promotes to the next. Expiry and hardware or field testing are separate facts.</desc>
   <style>
     * { vector-effect: non-scaling-stroke; }
-    .canvas { fill: #f8fafc; }
-    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #172033; text-anchor: middle; }
+    .canvas { fill: #F7F3E9; }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #2C3E50; text-anchor: middle; }
     .title { font-size: 18px; font-weight: 700; letter-spacing: 2px; text-anchor: start; }
-    .subtitle { font-size: 13px; fill: #475569; text-anchor: start; }
+    .subtitle { font-size: 13px; fill: #596A73; text-anchor: start; }
     .section { font-size: 14px; font-weight: 700; letter-spacing: 1.2px; text-anchor: start; }
-    .small { font-size: 13px; fill: #475569; }
+    .small { font-size: 13px; fill: #596A73; }
     .left { text-anchor: start; }
-    .present-text { fill: #047857; }
-    .data-text { fill: #0369a1; }
-    .conditional-text { fill: #92400e; }
-    .optional-text { fill: #6d28d9; }
-    .absent-text { fill: #b91c1c; }
-    .code-box { fill: #ffffff; stroke: #047857; stroke-width: 1.5; }
-    .transport-box { fill: #ffffff; stroke: #0369a1; stroke-width: 1.5; }
-    .authority-box { fill: #ffffff; stroke: #92400e; stroke-width: 1.5; }
-    .effect-box { fill: #ffffff; stroke: #6d28d9; stroke-width: 1.5; }
-    .fact-box { fill: #ffffff; stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 3 4; }
-    .edge { fill: none; stroke: #52643f; stroke-width: 1.5; marker-end: url(#evidence-arrow-flow); }
-    .marker-flow { fill: #52643f; }
-    .gate { stroke: #b91c1c; stroke-width: 3; }
-    .corner { fill: none; stroke: #52643f; stroke-width: 1.8; }
+    .present-text { fill: #1F6968; }
+    .data-text { fill: #1F3F60; }
+    .conditional-text { fill: #916400; }
+    .optional-text { fill: #58488A; }
+    .absent-text { fill: #743E37; }
+    .code-box { fill: #FCFBF7; stroke: #1F6968; stroke-width: 1.5; }
+    .transport-box { fill: #FCFBF7; stroke: #1F3F60; stroke-width: 1.5; }
+    .authority-box { fill: #FCFBF7; stroke: #916400; stroke-width: 1.5; }
+    .effect-box { fill: #FCFBF7; stroke: #58488A; stroke-width: 1.5; }
+    .fact-box { fill: #FCFBF7; stroke: #596A73; stroke-width: 1.4; stroke-dasharray: 3 4; }
+    .edge { fill: none; stroke: #445630; stroke-width: 1.5; marker-end: url(#evidence-arrow-flow); }
+    .marker-flow { fill: #445630; }
+    .gate { stroke: #743E37; stroke-width: 3; }
+    .corner { fill: none; stroke: #445630; stroke-width: 1.8; }
     @media (prefers-color-scheme: dark) {
-      .canvas { fill: #0d1117; }
-      text { fill: #d6dde5; }
-      .subtitle, .small { fill: #9aa7b4; }
-      .present-text { fill: #34d399; }
-      .data-text { fill: #38bdf8; }
-      .conditional-text { fill: #fbbf24; }
-      .optional-text { fill: #c4b5fd; }
-      .absent-text { fill: #f87171; }
-      .code-box, .transport-box, .authority-box, .effect-box, .fact-box { fill: #111820; }
-      .code-box { stroke: #34d399; }
-      .transport-box { stroke: #38bdf8; }
-      .authority-box { stroke: #fbbf24; }
-      .effect-box { stroke: #c4b5fd; }
-      .fact-box { stroke: #7d8996; }
-      .edge, .corner { stroke: #87967a; }
-      .marker-flow { fill: #87967a; }
-      .gate { stroke: #f87171; }
+      .canvas { fill: #0D1826; }
+      text { fill: #FAF8F2; }
+      .subtitle, .small { fill: #94A8B8; }
+      .present-text { fill: #4EC6C2; }
+      .data-text { fill: #6FA8DC; }
+      .conditional-text { fill: #EADBB9; }
+      .optional-text { fill: #A99BE0; }
+      .absent-text { fill: #E0867B; }
+      .code-box, .transport-box, .authority-box, .effect-box, .fact-box { fill: #142336; }
+      .code-box { stroke: #4EC6C2; }
+      .transport-box { stroke: #6FA8DC; }
+      .authority-box { stroke: #EADBB9; }
+      .effect-box { stroke: #A99BE0; }
+      .fact-box { stroke: #94A8B8; }
+      .edge, .corner { stroke: #8FA676; }
+      .marker-flow { fill: #8FA676; }
+      .gate { stroke: #E0867B; }
     }
   </style>
   <defs>

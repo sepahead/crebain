@@ -2,78 +2,74 @@
   <title id="title">CREBAIN sensor transfer through an optional NCP application</title>
   <desc id="desc">CREBAIN supplies actual simulated sensor bytes through a private Bun bridge. The Rust application reserves every due NCP buffer before advancing the engine. It copies and seals all outputs before releasing the native observation lease. The incremental Python client exposes a complete validated batch while NCP buffers remain live. An optional host exchange function can capture original NCP frames before the client receives them or releases the buffers. The caller can choose the next action before explicit release. The scheduled helper releases before its local recorder callback. Solid arrows carry sensor data, dashed amber arrows release resources, and the dotted violet arrow carries the next action. Standalone CREBAIN needs no consumer. Native capture and observation-driven steps have been observed; full lifetime qualification remains open.</desc>
   <defs>
-    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#0b1623"/><stop offset="1" stop-color="#111d2c"/></linearGradient>
-    <linearGradient id="native" x2="1"><stop stop-color="#3fc7a3"/><stop offset="1" stop-color="#85dfc6"/></linearGradient>
-    <linearGradient id="protocol" x2="1"><stop stop-color="#5faaff"/><stop offset="1" stop-color="#adcbff"/></linearGradient>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#0D1826"/><stop offset="1" stop-color="#112031"/></linearGradient>
     <style>
-      text { font-family: Arial, Helvetica, sans-serif; }
-      .title { font-size: 28px; font-weight: 700; fill: #f2f6fc; }
-      .name { font-size: 24px; font-weight: 700; fill: #f2f6fc; }
-      .body { font-size: 20px; fill: #d9e4f1; }
-      .small { font-size: 17px; fill: #b9cadc; }
-      .label { font-size: 18px; font-weight: 700; fill: #071624; }
+      text { font-family: 'Source Sans Pro', 'Source Sans 3', Arial, Helvetica, sans-serif; }
+      .title { font-size: 28px; font-weight: 700; fill: #FAF8F2; }
+      .name { font-size: 24px; font-weight: 700; fill: #FAF8F2; }
+      .body { font-size: 20px; fill: #D2DEE6; }
+      .small { font-size: 17px; fill: #94A8B8; }
+      .label { font-size: 18px; font-weight: 700; fill: #0D1826; }
       .arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
     </style>
   </defs>
   <rect width="680" height="1120" rx="24" fill="url(#background)"/>
-  <rect x="1" y="1" width="678" height="1118" rx="23" fill="none" stroke="#35495e"/>
+  <rect x="1" y="1" width="678" height="1118" rx="23" fill="none" stroke="#2C435D"/>
   <text x="34" y="49" class="title">One producer. One consumer.</text>
   <text x="34" y="80" class="body">An optional NCP application for sensor bytes</text>
 
-  <rect x="82" y="116" width="516" height="148" rx="15" fill="#122d31" stroke="#4ea78f"/>
-  <rect x="82" y="116" width="6" height="148" rx="3" fill="url(#native)"/>
+  <rect x="82" y="116" width="516" height="148" rx="15" fill="#112C32" stroke="#4EC6C2" stroke-width="1.5"/>
   <text x="106" y="153" class="name">CREBAIN environment</text>
   <text x="106" y="183" class="body">World, drone, and selected sensors</text>
-  <rect x="106" y="202" width="106" height="34" rx="8" fill="#9ccaff"/>
+  <rect x="106" y="202" width="106" height="34" rx="8" fill="#6FA8DC"/>
   <text x="159" y="225" text-anchor="middle" class="label">RGB</text>
-  <rect x="224" y="202" width="147" height="34" rx="8" fill="#f2c18e"/>
+  <rect x="224" y="202" width="147" height="34" rx="8" fill="#EADBB9"/>
   <text x="297.5" y="225" text-anchor="middle" class="label">Thermal</text>
-  <rect x="383" y="202" width="159" height="34" rx="8" fill="#9ce0ce"/>
+  <rect x="383" y="202" width="159" height="34" rx="8" fill="#4EC6C2"/>
   <text x="462.5" y="225" text-anchor="middle" class="label">Acoustic</text>
   <text x="106" y="253" class="small">Select 1–12 sensors. No modality is required.</text>
 
-  <path d="M340 265V320" class="arrow" stroke="#83dbc1"/>
-  <path d="m333 311 7 11 7-11" fill="none" stroke="#83dbc1" stroke-width="3"/>
-  <rect x="356" y="275" width="268" height="27" rx="5" fill="#111d2c"/>
+  <path d="M340 265V320" class="arrow" stroke="#4EC6C2"/>
+  <path d="m333 311 7 11 7-11" fill="none" stroke="#4EC6C2" stroke-width="3"/>
+  <rect x="356" y="275" width="268" height="27" rx="5" fill="#0D1826"/>
   <text x="365" y="295" class="small">Private Bun bridge · leased bytes</text>
 
-  <rect x="82" y="331" width="516" height="143" rx="15" fill="#172b45" stroke="#618fcb"/>
-  <rect x="82" y="331" width="6" height="143" rx="3" fill="url(#protocol)"/>
+  <rect x="82" y="331" width="516" height="143" rx="15" fill="#142336" stroke="#6FA8DC" stroke-width="1.5"/>
   <text x="106" y="368" class="name">Rust application owner</text>
   <text x="106" y="400" class="body">Reserve every due output before advance.</text>
   <text x="106" y="431" class="body">Copy original bytes. Seal every output.</text>
 
-  <path d="M82 403H40V191H72" class="arrow" stroke="#edc184" stroke-dasharray="7 6"/>
-  <path d="m63 184 11 7-11 7" fill="none" stroke="#edc184" stroke-width="3"/>
-  <circle cx="40" cy="301" r="13" fill="#edc184"/>
+  <path d="M82 403H40V191H72" class="arrow" stroke="#DCA520" stroke-dasharray="7 6"/>
+  <path d="m63 184 11 7-11 7" fill="none" stroke="#DCA520" stroke-width="3"/>
+  <circle cx="40" cy="301" r="13" fill="#EADBB9"/>
   <text x="40" y="307" text-anchor="middle" class="label">1</text>
-  <rect x="102" y="489" width="482" height="38" rx="8" fill="#352f27"/>
-  <text x="120" y="515" font-size="19" fill="#f3d2a1">1 · Release native lease after every output seals.</text>
+  <rect x="102" y="489" width="482" height="38" rx="8" fill="#2A2416" stroke="#DCA520" stroke-width="1"/>
+  <text x="120" y="515" font-size="19" fill="#EADBB9">1 · Release native lease after every output seals.</text>
 
-  <path d="M340 539V569" class="arrow" stroke="#94bfff"/>
-  <path d="m333 560 7 11 7-11" fill="none" stroke="#94bfff" stroke-width="3"/>
-  <rect x="82" y="583" width="516" height="106" rx="15" fill="#14283f" stroke="#618fcb"/>
+  <path d="M340 539V569" class="arrow" stroke="#6FA8DC"/>
+  <path d="m333 560 7 11 7-11" fill="none" stroke="#6FA8DC" stroke-width="3"/>
+  <rect x="82" y="583" width="516" height="106" rx="15" fill="#142336" stroke="#6FA8DC" stroke-width="1.5"/>
   <text x="106" y="620" class="name">NCP buffers</text>
   <text x="106" y="653" class="body">Typed manifests + exact payloads + bounded reads</text>
 
-  <path d="M287 690V742" class="arrow" stroke="#94bfff"/>
-  <path d="m280 733 7 11 7-11" fill="none" stroke="#94bfff" stroke-width="3"/>
+  <path d="M287 690V742" class="arrow" stroke="#6FA8DC"/>
+  <path d="m280 733 7 11 7-11" fill="none" stroke="#6FA8DC" stroke-width="3"/>
   <text x="109" y="723" class="small">Read and validate</text>
-  <path d="M442 743V701" class="arrow" stroke="#edc184" stroke-dasharray="7 6"/>
-  <path d="m435 710 7-11 7 11" fill="none" stroke="#edc184" stroke-width="3"/>
+  <path d="M442 743V701" class="arrow" stroke="#DCA520" stroke-dasharray="7 6"/>
+  <path d="m435 710 7-11 7 11" fill="none" stroke="#DCA520" stroke-width="3"/>
   <text x="458" y="723" class="small">2 · Release</text>
 
-  <path d="M598 803H630V372H608" class="arrow" stroke="#c0aff4" stroke-dasharray="2 8"/>
-  <path d="m615 365-11 7 11 7" fill="none" stroke="#c0aff4" stroke-width="3"/>
-  <text x="654" y="642" transform="rotate(-90 654 642)" text-anchor="middle" class="small" style="fill:#c0aff4">Next action</text>
+  <path d="M598 803H630V372H608" class="arrow" stroke="#A99BE0" stroke-dasharray="2 8"/>
+  <path d="m615 365-11 7 11 7" fill="none" stroke="#A99BE0" stroke-width="3"/>
+  <text x="654" y="642" transform="rotate(-90 654 642)" text-anchor="middle" class="small" style="fill:#A99BE0">Next action</text>
 
-  <rect x="82" y="756" width="516" height="220" rx="15" fill="#232641" stroke="#a399d5"/>
+  <rect x="82" y="756" width="516" height="220" rx="15" fill="#1C233D" stroke="#A99BE0" stroke-width="1.5"/>
   <text x="106" y="792" class="name">Independent Python client</text>
   <text x="106" y="824" class="body">Validate the whole batch. Inspect observations.</text>
-  <text x="106" y="856" font-size="19" fill="#d9e4f1">Choose the next action. Release source buffers.</text>
-  <rect x="104" y="878" width="472" height="77" rx="8" fill="#182237" stroke="#746aa4" stroke-dasharray="5 4"/>
-  <text x="119" y="905" font-size="19" font-weight="700" fill="#ddd4ff">Optional host capture · Prisoma</text>
-  <text x="119" y="934" font-size="18" fill="#d9e4f1">Sync original exchanges before client acceptance.</text>
+  <text x="106" y="856" font-size="19" fill="#D2DEE6">Choose the next action. Release source buffers.</text>
+  <rect x="104" y="878" width="472" height="77" rx="8" fill="#142336" stroke="#A99BE0" stroke-dasharray="5 4"/>
+  <text x="119" y="905" font-size="19" font-weight="700" fill="#EADBB9">Optional host capture · Prisoma</text>
+  <text x="119" y="934" font-size="18" fill="#D2DEE6">Sync original exchanges before client acceptance.</text>
   <text x="34" y="1006" class="small">Scheduled helper: release buffers, then invoke the local recorder.</text>
   <text x="34" y="1033" class="small">Solid: sensor data. Dashed amber: explicit resource release.</text>
   <text x="34" y="1060" class="small">Dotted violet: next action, selected after the preceding observation.</text>

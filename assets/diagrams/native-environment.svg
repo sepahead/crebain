@@ -2,10 +2,10 @@
   <title id="title">CREBAIN native city environment and reconstructed branches</title>
   <desc id="description">One metric scene supplies city colliders, meshes, and static Gaussian surfaces. Explicit physics ticks update complete CPU, acoustic, and thermal state. Configured RGB or thermal cameras select a private renderer. Without cameras, no graphics process starts and CPU observations still reach the lease. The owner accepts observations after complete source and time joins. Camera-based checkpoints reconstruct exact CPU state and verify fresh current pixels before admitting independent branches. This does not clone hidden GPU state.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#315c67"/></marker>
-    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#172b3a}.title{font-size:29px;font-weight:700}.head{font-size:20px;font-weight:700}.body{font-size:17px}.small{font-size:16px}.box{fill:#fff;stroke:#91a8b5;stroke-width:2}.flow{fill:none;stroke:#315c67;stroke-width:2.5;marker-end:url(#arrow)}.dashed{fill:none;stroke:#647b8c;stroke-width:2;stroke-dasharray:7 5;marker-end:url(#arrow)}</style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1F6968"/></marker>
+    <style>text{font-family:'Source Sans Pro','Source Sans 3',Arial,Helvetica,sans-serif;fill:#2C3E50}.title{font-size:29px;font-weight:700;fill:#1F3F60}.head{font-size:20px;font-weight:700;fill:#1F3F60}.body{font-size:17px}.small{font-size:16px;fill:#596A73}.box{fill:#FCFBF7;stroke:#D2E0E2;stroke-width:2}.flow{fill:none;stroke:#1F6968;stroke-width:2.5;marker-end:url(#arrow)}.dashed{fill:none;stroke:#596A73;stroke-width:2;stroke-dasharray:7 5;marker-end:url(#arrow)}</style>
   </defs>
-  <rect width="1160" height="824" rx="20" fill="#f2f6f7"/>
+  <rect width="1160" height="824" rx="20" fill="#F7F3E9" stroke="#D2E0E2" stroke-width="1.5"/>
   <text class="title" x="36" y="48">CREBAIN · A city, explicit time, actual observations</text>
   <text class="body" x="36" y="80">Standalone source component · +Y up, +Z forward · No neural controller or protocol bundle required</text>
   <rect class="box" x="36" y="115" width="1088" height="90" rx="12"/>
@@ -28,7 +28,7 @@
   <path class="flow" stroke-dasharray="2 6" d="M554 347H596"/>
   <path class="flow" d="M295 461V491H577V516"/>
   <path class="flow" stroke-dasharray="2 6" d="M865 461V491H585"/>
-  <rect x="215" y="524" width="730" height="104" rx="12" fill="#e4eff0" stroke="#83a5ac" stroke-width="2"/>
+  <rect x="215" y="524" width="730" height="104" rx="12" fill="#EBF4F3" stroke="#1F6968" stroke-width="2"/>
   <text class="head" x="237" y="558">Accept one complete observation, then issue one immutable lease</text>
   <text class="body" x="237" y="590">Bind raw arrays and privileged reference separately. Failure retires the generation.</text>
   <path class="dashed" d="M360 628V657H284V677"/>

@@ -2,10 +2,10 @@
   <title id="title">CREBAIN NCP 2 closed loop of controllers and worlds</title>
   <desc id="desc">A loop host runs controller programs and world programs, each with its own NCP 2 session. Each step, the controllers receive the latest observation and state digest of their drones and return accelerations; the worlds apply them with the controller response identities and reject actions computed from another state. Every session writes a transcript, which an offline check verifies.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#35506d"/></marker>
-    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#172b45} .heading{font-size:25px;font-weight:700}.label{font-size:19px;font-weight:700}.body{font-size:16px}.small{font-size:14px}.box{fill:#fff;stroke:#aec0d2;stroke-width:2}.flow{fill:none;stroke:#35506d;stroke-width:2.5;marker-end:url(#arrow)}</style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1F3F60"/></marker>
+    <style>text{font-family:'Source Sans Pro','Source Sans 3',Arial,Helvetica,sans-serif;fill:#2C3E50} .heading{font-size:25px;font-weight:700;fill:#1F3F60}.label{font-size:19px;font-weight:700;fill:#1F3F60}.body{font-size:16px}.small{font-size:14px;fill:#596A73}.box{fill:#FCFBF7;stroke:#D2E0E2;stroke-width:2}.flow{fill:none;stroke:#1F3F60;stroke-width:2.5;marker-end:url(#arrow)}</style>
   </defs>
-  <rect width="1160" height="560" rx="20" fill="#f3f6fa"/>
+  <rect width="1160" height="560" rx="20" fill="#F7F3E9" stroke="#D2E0E2" stroke-width="1.5"/>
   <text class="heading" x="40" y="48">CREBAIN · NCP 2 closed loop</text>
   <text class="body" x="40" y="77">Controllers and worlds are separate programs; one host runs every step in a fixed order</text>
 

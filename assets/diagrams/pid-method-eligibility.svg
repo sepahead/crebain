@@ -3,56 +3,56 @@
   <desc id="pid-eligibility-desc">The diagram starts from the fixed question and the observed data topology. A balanced categorical empirical law with repeated atomic rows makes categorical Makkeh-Gutknecht-Wibral shared-exclusions PID eligible. Williams-Beer I-min and BROJA are separate comparators, not fallbacks. KSG mutual information and continuous Ehrlich PID abstain because their continuous-support conditions do not hold. Co-information and O-information are diagnostics, while NIS and signed correlation remain operational association evidence. Every output remains advisory.</desc>
   <style>
     * { vector-effect: non-scaling-stroke; }
-    .canvas { fill: #f8fafc; }
-    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; fill: #172033; font-size: 14px; text-anchor: middle; }
+    .canvas { fill: #F7F3E9; }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; fill: #2C3E50; font-size: 14px; text-anchor: middle; }
     .title { font-size: 20px; font-weight: 700; letter-spacing: 1.8px; text-anchor: start; }
-    .subtitle { font-size: 13px; fill: #526070; text-anchor: start; }
+    .subtitle { font-size: 13px; fill: #596A73; text-anchor: start; }
     .section { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-anchor: start; }
     .label { font-size: 15px; font-weight: 700; }
-    .small { font-size: 12.5px; fill: #526070; }
-    .tiny { font-size: 11.5px; fill: #526070; }
+    .small { font-size: 12.5px; fill: #596A73; }
+    .tiny { font-size: 11.5px; fill: #596A73; }
     .left { text-anchor: start; }
-    .question-text { fill: #075985; }
-    .eligible-text { fill: #047857; }
-    .comparator-text { fill: #92400e; }
-    .abstain-text { fill: #b91c1c; }
-    .diagnostic-text { fill: #6d28d9; }
-    .question-box { fill: #ffffff; stroke: #075985; stroke-width: 1.8; }
-    .eligible-box { fill: #ecfdf5; stroke: #047857; stroke-width: 2; }
-    .comparator-box { fill: #fffbeb; stroke: #92400e; stroke-width: 1.5; }
-    .abstain-box { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.5; }
-    .diagnostic-box { fill: #f5f3ff; stroke: #6d28d9; stroke-width: 1.5; }
-    .boundary-box { fill: #ffffff; stroke: #64748b; stroke-width: 1.4; }
-    .flow { fill: none; stroke: #52643f; stroke-width: 1.8; marker-end: url(#eligibility-arrow); }
-    .branch { fill: none; stroke: #64748b; stroke-width: 1.3; marker-end: url(#branch-arrow); }
-    .eligible-flow { fill: none; stroke: #047857; stroke-width: 1.9; marker-end: url(#eligible-arrow); }
-    .divider { stroke: #94a3b8; stroke-width: 1.1; stroke-dasharray: 4 5; }
-    .corner { fill: none; stroke: #52643f; stroke-width: 1.8; }
-    .arrow { fill: #52643f; }
-    .branch-arrow { fill: #64748b; }
-    .eligible-arrow { fill: #047857; }
+    .question-text { fill: #1F3F60; }
+    .eligible-text { fill: #1F6968; }
+    .comparator-text { fill: #916400; }
+    .abstain-text { fill: #743E37; }
+    .diagnostic-text { fill: #58488A; }
+    .question-box { fill: #FCFBF7; stroke: #1F3F60; stroke-width: 1.8; }
+    .eligible-box { fill: #EBF4F3; stroke: #1F6968; stroke-width: 2; }
+    .comparator-box { fill: #FBF4E4; stroke: #916400; stroke-width: 1.5; }
+    .abstain-box { fill: #F6EBE8; stroke: #743E37; stroke-width: 1.5; }
+    .diagnostic-box { fill: #F2F0F7; stroke: #58488A; stroke-width: 1.5; }
+    .boundary-box { fill: #FCFBF7; stroke: #596A73; stroke-width: 1.4; }
+    .flow { fill: none; stroke: #445630; stroke-width: 1.8; marker-end: url(#eligibility-arrow); }
+    .branch { fill: none; stroke: #596A73; stroke-width: 1.3; marker-end: url(#branch-arrow); }
+    .eligible-flow { fill: none; stroke: #1F6968; stroke-width: 1.9; marker-end: url(#eligible-arrow); }
+    .divider { stroke: #D2E0E2; stroke-width: 1.1; stroke-dasharray: 4 5; }
+    .corner { fill: none; stroke: #445630; stroke-width: 1.8; }
+    .arrow { fill: #445630; }
+    .branch-arrow { fill: #596A73; }
+    .eligible-arrow { fill: #1F6968; }
     @media (prefers-color-scheme: dark) {
-      .canvas { fill: #0d1117; }
-      text { fill: #d6dde5; }
-      .subtitle, .small, .tiny { fill: #9aa7b4; }
-      .question-text { fill: #38bdf8; }
-      .eligible-text { fill: #34d399; }
-      .comparator-text { fill: #fbbf24; }
-      .abstain-text { fill: #f87171; }
-      .diagnostic-text { fill: #c4b5fd; }
-      .question-box, .boundary-box { fill: #111820; }
-      .question-box { stroke: #38bdf8; }
-      .eligible-box { fill: #10241d; stroke: #34d399; }
-      .comparator-box { fill: #2a2112; stroke: #fbbf24; }
-      .abstain-box { fill: #281518; stroke: #f87171; }
-      .diagnostic-box { fill: #211a32; stroke: #c4b5fd; }
-      .divider { stroke: #64748b; }
-      .flow, .corner { stroke: #87967a; }
-      .branch { stroke: #7d8996; }
-      .eligible-flow { stroke: #34d399; }
-      .arrow { fill: #87967a; }
-      .branch-arrow { fill: #7d8996; }
-      .eligible-arrow { fill: #34d399; }
+      .canvas { fill: #0D1826; }
+      text { fill: #FAF8F2; }
+      .subtitle, .small, .tiny { fill: #94A8B8; }
+      .question-text { fill: #6FA8DC; }
+      .eligible-text { fill: #4EC6C2; }
+      .comparator-text { fill: #EADBB9; }
+      .abstain-text { fill: #E0867B; }
+      .diagnostic-text { fill: #A99BE0; }
+      .question-box, .boundary-box { fill: #142336; }
+      .question-box { stroke: #6FA8DC; }
+      .eligible-box { fill: #112C32; stroke: #4EC6C2; }
+      .comparator-box { fill: #2A2416; stroke: #EADBB9; }
+      .abstain-box { fill: #2B1C22; stroke: #E0867B; }
+      .diagnostic-box { fill: #211E36; stroke: #A99BE0; }
+      .divider { stroke: #2C435D; }
+      .flow, .corner { stroke: #8FA676; }
+      .branch { stroke: #94A8B8; }
+      .eligible-flow { stroke: #4EC6C2; }
+      .arrow { fill: #8FA676; }
+      .branch-arrow { fill: #94A8B8; }
+      .eligible-arrow { fill: #4EC6C2; }
     }
   </style>
   <defs>

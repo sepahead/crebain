@@ -2,10 +2,10 @@
   <title id="title">Deterministic dynamics and exact reconstruction</title>
   <desc id="description">A canonical owner advances the existing Rapier dynamics using explicit ticks. Checkpoints retain complete state and action history. A fresh owner replays that history and must match every state field and engine byte before becoming an independent branch. Presentation reads have no time or command authority.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#304960"/></marker>
-    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#172b45}.title{font-size:27px;font-weight:700}.heading{font-size:20px;font-weight:700}.body{font-size:17px}.small{font-size:16px}.box{fill:#fff;stroke:#9aaec2;stroke-width:2}.flow{fill:none;stroke:#304960;stroke-width:2.5;marker-end:url(#arrow)}</style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1F3F60"/></marker>
+    <style>text{font-family:'Source Sans Pro','Source Sans 3',Arial,Helvetica,sans-serif;fill:#2C3E50}.title{font-size:27px;font-weight:700;fill:#1F3F60}.heading{font-size:20px;font-weight:700;fill:#1F3F60}.body{font-size:17px}.small{font-size:16px;fill:#596A73}.box{fill:#FCFBF7;stroke:#D2E0E2;stroke-width:2}.flow{fill:none;stroke:#1F3F60;stroke-width:2.5;marker-end:url(#arrow)}</style>
   </defs>
-  <rect width="1120" height="620" rx="20" fill="#f3f6fa"/>
+  <rect width="1120" height="620" rx="20" fill="#F7F3E9" stroke="#D2E0E2" stroke-width="1.5"/>
   <text class="title" x="36" y="48">CREBAIN · One existing dynamics engine</text>
   <text class="body" x="36" y="79">Exact logical time · Complete reference state · Independent verified branches</text>
   <rect class="box" x="36" y="112" width="310" height="180" rx="12"/>
@@ -33,7 +33,7 @@
   <text class="heading" x="596" y="400">Independent branch</text>
   <text class="body" x="596" y="433">Actions change this branch’s future</text>
   <text class="small" x="596" y="461">Cannot replace its canonical parent</text>
-  <rect x="36" y="365" width="485" height="116" rx="12" fill="#e7edf4" stroke="#9aaec2"/>
+  <rect x="36" y="365" width="485" height="116" rx="12" fill="#EDF2F6" stroke="#1F3F60"/>
   <text class="heading" x="56" y="400">Checkpoint is reference data</text>
   <text class="body" x="56" y="433">Future adapters separate observation and label access.</text>
   <text class="small" x="56" y="461">A digest is an integrity record, not loaded-code attestation.</text>

@@ -3,50 +3,50 @@
   <desc id="camera-delivery-desc">Zenoh and native rosbridge camera callbacks share a 384 MiB weighted nonblocking budget. An admitted frame retains its exact topic slot and permit while a small identity descriptor crosses Tauri events. The renderer pulls once, settles listeners, and acknowledges the same lifecycle, subscription, and delivery identifiers. Exact acknowledgment or the 30-second native lease releases ownership. Failure quarantines only the matching declaration and fences stale cleanup.</desc>
   <style>
     * { vector-effect: non-scaling-stroke; }
-    .canvas { fill: #f8fafc; }
-    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #172033; text-anchor: middle; }
+    .canvas { fill: #F7F3E9; }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #2C3E50; text-anchor: middle; }
     .title { font-size: 18px; font-weight: 700; letter-spacing: 2px; text-anchor: start; }
-    .subtitle { font-size: 13px; fill: #475569; text-anchor: start; }
+    .subtitle { font-size: 13px; fill: #596A73; text-anchor: start; }
     .lane-title { font-size: 14px; font-weight: 700; letter-spacing: 1px; }
-    .small { font-size: 13px; fill: #475569; }
+    .small { font-size: 13px; fill: #596A73; }
     .left { text-anchor: start; }
-    .data-text { fill: #0369a1; }
-    .present-text { fill: #047857; }
-    .conditional-text { fill: #92400e; }
-    .optional-text { fill: #6d28d9; }
-    .absent-text { fill: #b91c1c; }
-    .lane-head { fill: #ffffff; stroke: #52643f; stroke-width: 1.5; }
-    .lane-line { stroke: #64748b; stroke-width: 1.2; stroke-dasharray: 4 6; }
-    .step { fill: #ffffff; stroke: #52643f; stroke-width: 1.4; }
-    .budget { fill: #ffffff; stroke: #047857; stroke-width: 1.7; }
-    .deadline { fill: #ffffff; stroke: #92400e; stroke-width: 1.4; }
-    .failure { fill: #ffffff; stroke: #b91c1c; stroke-width: 1.5; stroke-dasharray: 7 5; }
-    .message { fill: none; stroke: #0369a1; stroke-width: 1.5; marker-end: url(#camera-arrow-data); }
-    .return { fill: none; stroke: #047857; stroke-width: 1.5; marker-end: url(#camera-arrow-present); }
-    .timeout { fill: none; stroke: #b91c1c; stroke-width: 1.5; stroke-dasharray: 7 5; marker-end: url(#camera-arrow-absent); }
-    .marker-data { fill: #0369a1; }
-    .marker-present { fill: #047857; }
-    .marker-absent { fill: #b91c1c; }
-    .corner { fill: none; stroke: #52643f; stroke-width: 1.8; }
+    .data-text { fill: #1F3F60; }
+    .present-text { fill: #1F6968; }
+    .conditional-text { fill: #916400; }
+    .optional-text { fill: #58488A; }
+    .absent-text { fill: #743E37; }
+    .lane-head { fill: #FCFBF7; stroke: #445630; stroke-width: 1.5; }
+    .lane-line { stroke: #596A73; stroke-width: 1.2; stroke-dasharray: 4 6; }
+    .step { fill: #FCFBF7; stroke: #445630; stroke-width: 1.4; }
+    .budget { fill: #FCFBF7; stroke: #1F6968; stroke-width: 1.7; }
+    .deadline { fill: #FCFBF7; stroke: #916400; stroke-width: 1.4; }
+    .failure { fill: #FCFBF7; stroke: #743E37; stroke-width: 1.5; stroke-dasharray: 7 5; }
+    .message { fill: none; stroke: #1F3F60; stroke-width: 1.5; marker-end: url(#camera-arrow-data); }
+    .return { fill: none; stroke: #1F6968; stroke-width: 1.5; marker-end: url(#camera-arrow-present); }
+    .timeout { fill: none; stroke: #743E37; stroke-width: 1.5; stroke-dasharray: 7 5; marker-end: url(#camera-arrow-absent); }
+    .marker-data { fill: #1F3F60; }
+    .marker-present { fill: #1F6968; }
+    .marker-absent { fill: #743E37; }
+    .corner { fill: none; stroke: #445630; stroke-width: 1.8; }
     @media (prefers-color-scheme: dark) {
-      .canvas { fill: #0d1117; }
-      text { fill: #d6dde5; }
-      .subtitle, .small { fill: #9aa7b4; }
-      .data-text { fill: #38bdf8; }
-      .present-text { fill: #34d399; }
-      .conditional-text { fill: #fbbf24; }
-      .optional-text { fill: #c4b5fd; }
-      .absent-text { fill: #f87171; }
-      .lane-head, .step, .budget, .deadline, .failure { fill: #111820; }
-      .lane-head, .step, .corner { stroke: #87967a; }
-      .lane-line { stroke: #7d8996; }
-      .budget, .return { stroke: #34d399; }
-      .deadline { stroke: #fbbf24; }
-      .failure, .timeout { stroke: #f87171; }
-      .message { stroke: #38bdf8; }
-      .marker-data { fill: #38bdf8; }
-      .marker-present { fill: #34d399; }
-      .marker-absent { fill: #f87171; }
+      .canvas { fill: #0D1826; }
+      text { fill: #FAF8F2; }
+      .subtitle, .small { fill: #94A8B8; }
+      .data-text { fill: #6FA8DC; }
+      .present-text { fill: #4EC6C2; }
+      .conditional-text { fill: #EADBB9; }
+      .optional-text { fill: #A99BE0; }
+      .absent-text { fill: #E0867B; }
+      .lane-head, .step, .budget, .deadline, .failure { fill: #142336; }
+      .lane-head, .step, .corner { stroke: #8FA676; }
+      .lane-line { stroke: #94A8B8; }
+      .budget, .return { stroke: #4EC6C2; }
+      .deadline { stroke: #EADBB9; }
+      .failure, .timeout { stroke: #E0867B; }
+      .message { stroke: #6FA8DC; }
+      .marker-data { fill: #6FA8DC; }
+      .marker-present { fill: #4EC6C2; }
+      .marker-absent { fill: #E0867B; }
     }
   </style>
   <defs>

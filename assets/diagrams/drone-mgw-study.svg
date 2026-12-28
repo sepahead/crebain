@@ -3,65 +3,65 @@
   <desc id="drone-mgw-desc">A five-stage evidence chain begins with external drone truth in an east-north-up frame. Visual, radar, and acoustic measurements become three ordered pre-fusion categorical sources. Each row comes from one fresh fusion episode and retains a frozen-prior receipt. Galadriel evaluates a primary two-source horizontal-incursion shared-exclusions PID and an exploratory three-source volumetric-incursion PID. Results are signed advisory research evidence and are separated by a control-authority firewall from Haldir and the plant.</desc>
   <style>
     * { vector-effect: non-scaling-stroke; }
-    .canvas { fill: #f8fafc; }
-    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; fill: #172033; font-size: 14px; text-anchor: middle; }
+    .canvas { fill: #F7F3E9; }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; fill: #2C3E50; font-size: 14px; text-anchor: middle; }
     .title { font-size: 20px; font-weight: 700; letter-spacing: 1.8px; text-anchor: start; }
-    .subtitle { font-size: 13px; fill: #526070; text-anchor: start; }
+    .subtitle { font-size: 13px; fill: #596A73; text-anchor: start; }
     .stage { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-anchor: start; }
     .label { font-size: 15px; font-weight: 700; }
-    .small { font-size: 12.5px; fill: #526070; }
-    .tiny { font-size: 11.5px; fill: #526070; }
+    .small { font-size: 12.5px; fill: #596A73; }
+    .tiny { font-size: 11.5px; fill: #596A73; }
     .left { text-anchor: start; }
     .right { text-anchor: end; }
-    .truth-text { fill: #075985; }
-    .sensor-text { fill: #1d4ed8; }
-    .receipt-text { fill: #6d28d9; }
-    .pid-text { fill: #047857; }
-    .boundary-text { fill: #b91c1c; }
-    .truth-box { fill: #ffffff; stroke: #075985; stroke-width: 1.7; }
-    .sensor-box { fill: #ffffff; stroke: #1d4ed8; stroke-width: 1.4; }
-    .receipt-box { fill: #ffffff; stroke: #6d28d9; stroke-width: 1.6; }
-    .pid-box { fill: #ffffff; stroke: #047857; stroke-width: 1.8; }
-    .advisory-box { fill: #ecfdf5; stroke: #047857; stroke-width: 1.8; }
-    .note-box { fill: #ffffff; stroke: #64748b; stroke-width: 1.3; }
-    .firewall-box { fill: #fef2f2; stroke: #b91c1c; stroke-width: 2; }
-    .stage-band { fill: #eef2ff; stroke: #94a3b8; stroke-width: 1; }
-    .flow { fill: none; stroke: #52643f; stroke-width: 1.8; marker-end: url(#drone-arrow); }
-    .truth-flow { fill: none; stroke: #075985; stroke-width: 1.6; marker-end: url(#truth-arrow); }
-    .pid-flow { fill: none; stroke: #047857; stroke-width: 1.8; marker-end: url(#pid-arrow); }
-    .blocked-flow { fill: none; stroke: #b91c1c; stroke-width: 2; stroke-dasharray: 8 5; marker-end: url(#blocked-arrow); }
-    .divider { stroke: #94a3b8; stroke-width: 1.1; stroke-dasharray: 4 5; }
-    .corner { fill: none; stroke: #52643f; stroke-width: 1.8; }
-    .arrow { fill: #52643f; }
-    .truth-arrow { fill: #075985; }
-    .pid-arrow { fill: #047857; }
-    .blocked-arrow { fill: #b91c1c; }
+    .truth-text { fill: #1F3F60; }
+    .sensor-text { fill: #1F3F60; }
+    .receipt-text { fill: #58488A; }
+    .pid-text { fill: #1F6968; }
+    .boundary-text { fill: #743E37; }
+    .truth-box { fill: #FCFBF7; stroke: #1F3F60; stroke-width: 1.7; }
+    .sensor-box { fill: #FCFBF7; stroke: #1F3F60; stroke-width: 1.4; }
+    .receipt-box { fill: #FCFBF7; stroke: #58488A; stroke-width: 1.6; }
+    .pid-box { fill: #FCFBF7; stroke: #1F6968; stroke-width: 1.8; }
+    .advisory-box { fill: #EBF4F3; stroke: #1F6968; stroke-width: 1.8; }
+    .note-box { fill: #FCFBF7; stroke: #596A73; stroke-width: 1.3; }
+    .firewall-box { fill: #F6EBE8; stroke: #743E37; stroke-width: 2; }
+    .stage-band { fill: #EDF2F6; stroke: #D2E0E2; stroke-width: 1; }
+    .flow { fill: none; stroke: #445630; stroke-width: 1.8; marker-end: url(#drone-arrow); }
+    .truth-flow { fill: none; stroke: #1F3F60; stroke-width: 1.6; marker-end: url(#truth-arrow); }
+    .pid-flow { fill: none; stroke: #1F6968; stroke-width: 1.8; marker-end: url(#pid-arrow); }
+    .blocked-flow { fill: none; stroke: #743E37; stroke-width: 2; stroke-dasharray: 8 5; marker-end: url(#blocked-arrow); }
+    .divider { stroke: #D2E0E2; stroke-width: 1.1; stroke-dasharray: 4 5; }
+    .corner { fill: none; stroke: #445630; stroke-width: 1.8; }
+    .arrow { fill: #445630; }
+    .truth-arrow { fill: #1F3F60; }
+    .pid-arrow { fill: #1F6968; }
+    .blocked-arrow { fill: #743E37; }
     @media (prefers-color-scheme: dark) {
-      .canvas { fill: #0d1117; }
-      text { fill: #d6dde5; }
-      .subtitle, .small, .tiny { fill: #9aa7b4; }
-      .truth-text { fill: #38bdf8; }
-      .sensor-text { fill: #60a5fa; }
-      .receipt-text { fill: #c4b5fd; }
-      .pid-text { fill: #34d399; }
-      .boundary-text { fill: #f87171; }
-      .truth-box, .sensor-box, .receipt-box, .pid-box, .note-box { fill: #111820; }
-      .truth-box { stroke: #38bdf8; }
-      .sensor-box { stroke: #60a5fa; }
-      .receipt-box { stroke: #c4b5fd; }
-      .pid-box, .advisory-box { stroke: #34d399; }
-      .advisory-box { fill: #10241d; }
-      .firewall-box { fill: #281518; stroke: #f87171; }
-      .stage-band { fill: #151a2b; stroke: #6b7280; }
-      .divider { stroke: #64748b; }
-      .flow, .corner { stroke: #87967a; }
-      .truth-flow { stroke: #38bdf8; }
-      .pid-flow { stroke: #34d399; }
-      .blocked-flow { stroke: #f87171; }
-      .arrow { fill: #87967a; }
-      .truth-arrow { fill: #38bdf8; }
-      .pid-arrow { fill: #34d399; }
-      .blocked-arrow { fill: #f87171; }
+      .canvas { fill: #0D1826; }
+      text { fill: #FAF8F2; }
+      .subtitle, .small, .tiny { fill: #94A8B8; }
+      .truth-text { fill: #6FA8DC; }
+      .sensor-text { fill: #6FA8DC; }
+      .receipt-text { fill: #A99BE0; }
+      .pid-text { fill: #4EC6C2; }
+      .boundary-text { fill: #E0867B; }
+      .truth-box, .sensor-box, .receipt-box, .pid-box, .note-box { fill: #142336; }
+      .truth-box { stroke: #6FA8DC; }
+      .sensor-box { stroke: #6FA8DC; }
+      .receipt-box { stroke: #A99BE0; }
+      .pid-box, .advisory-box { stroke: #4EC6C2; }
+      .advisory-box { fill: #112C32; }
+      .firewall-box { fill: #2B1C22; stroke: #E0867B; }
+      .stage-band { fill: #1B2E43; stroke: #2C435D; }
+      .divider { stroke: #2C435D; }
+      .flow, .corner { stroke: #8FA676; }
+      .truth-flow { stroke: #6FA8DC; }
+      .pid-flow { stroke: #4EC6C2; }
+      .blocked-flow { stroke: #E0867B; }
+      .arrow { fill: #8FA676; }
+      .truth-arrow { fill: #6FA8DC; }
+      .pid-arrow { fill: #4EC6C2; }
+      .blocked-arrow { fill: #E0867B; }
     }
   </style>
   <defs>

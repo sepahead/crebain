@@ -16,8 +16,8 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-COLORS = ["#2a78d6", "#eb6834", "#1baf7a"]  # validated: all pairs, light surface #ffffff
-INK, MUTED, GRID = "#172b45", "#4a5d75", "#e1e8f0"
+COLORS = ["#1F3F60", "#743E37", "#1F6968"]  # canonical Bagh-e Sepahr: lapis, pomegranate, turquoise
+INK, MUTED, GRID = "#2C3E50", "#596A73", "#D2E0E2"
 WIDTH, HEIGHT = 1160, 495
 PANEL_W, PANEL_H, TOP, LEFT0, GAP = 300, 230, 150, 82, 78
 Y_MAX, T_MAX = 16.0, 12.0
@@ -49,7 +49,7 @@ def series(summary: dict, rows: list[dict], world: int, tick_s: float) -> list[t
 def panel(x0: float, title: str, subtitle: str, lines) -> list[str]:
     sx = lambda t: x0 + t / T_MAX * PANEL_W
     sy = lambda d: TOP + PANEL_H - d / Y_MAX * PANEL_H
-    svg = [f'<rect x="{x0}" y="{TOP}" width="{PANEL_W}" height="{PANEL_H}" fill="#ffffff" stroke="#c9d6e3"/>']
+    svg = [f'<rect x="{x0}" y="{TOP}" width="{PANEL_W}" height="{PANEL_H}" fill="#FFFFFF" stroke="#D2E0E2"/>']
     svg.append(f'<text class="label" x="{x0}" y="{TOP - 44}">{escape(title)}</text>')
     svg.append(f'<text class="small" x="{x0}" y="{TOP - 22}">{escape(subtitle)}</text>')
     for d in (4, 8, 12):
@@ -101,9 +101,9 @@ def main() -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">',
         '  <title id="title">NEST networks fly CREBAIN drones to their targets over NCP 2</title>',
         f'  <desc id="desc">{escape(desc)}</desc>',
-        f"  <defs><style>text{{font-family:Arial,Helvetica,sans-serif;fill:{INK}}} .heading{{font-size:25px;font-weight:700}}"
-        f".label{{font-size:18px;font-weight:700}}.body{{font-size:16px}}.small{{font-size:14px}}.tick{{font-size:13px;fill:{MUTED}}}.name{{font-size:13px}}</style></defs>",
-        f'  <rect width="{WIDTH}" height="{HEIGHT}" rx="20" fill="#f3f6fa"/>',
+        f"  <defs><style>text{{font-family:'Source Sans Pro','Source Sans 3',Arial,Helvetica,sans-serif;fill:{INK}}} .heading{{font-size:25px;font-weight:700;fill:#1F3F60}}"
+        f".label{{font-size:18px;font-weight:700;fill:#1F3F60}}.body{{font-size:16px}}.small{{font-size:14px}}.tick{{font-size:13px;fill:{MUTED}}}.name{{font-size:13px}}</style></defs>",
+        f'  <rect width="{WIDTH}" height="{HEIGHT}" rx="20" fill="#F7F3E9" stroke="#D2E0E2" stroke-width="1.5"/>',
         '  <text class="heading" x="40" y="48">NEST networks fly CREBAIN drones to their targets over NCP 2</text>',
         '  <text class="body" x="40" y="77">Distance of each drone\'s true position from its target, in meters, over seconds of simulated time</text>',
     ]

@@ -3,48 +3,48 @@
   <desc id="plant-foundation-desc">The dependency-free plant package contains implemented but inactive command, health, age, apply-observation, deadline-monitor, safe-action, lifecycle, channel, frame, and expiry mechanics. Solid arrows show narrow component data dependencies. Missing authenticated ingress, approved policy, an authorizing governor, output invalidation, an FCU adapter, and runtime wiring stop every path before vehicle authority.</desc>
   <style>
     * { vector-effect: non-scaling-stroke; }
-    .canvas { fill: #f8fafc; }
-    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #172033; text-anchor: middle; }
+    .canvas { fill: #F7F3E9; }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #2C3E50; text-anchor: middle; }
     .title { font-size: 18px; font-weight: 700; letter-spacing: 2px; text-anchor: start; }
-    .subtitle { font-size: 13px; fill: #475569; text-anchor: start; }
+    .subtitle { font-size: 13px; fill: #596A73; text-anchor: start; }
     .section { font-size: 14px; font-weight: 700; letter-spacing: 1.3px; text-anchor: start; }
-    .small { font-size: 13px; fill: #475569; }
+    .small { font-size: 13px; fill: #596A73; }
     .left { text-anchor: start; }
-    .present-text { fill: #047857; }
-    .data-text { fill: #0369a1; }
-    .conditional-text { fill: #92400e; }
-    .optional-text { fill: #6d28d9; }
-    .absent-text { fill: #b91c1c; }
-    .package { fill: none; stroke: #047857; stroke-width: 1.8; }
-    .candidate { fill: #ffffff; stroke: #92400e; stroke-width: 1.5; }
-    .foundation { fill: #ffffff; stroke: #0369a1; stroke-width: 1.4; }
-    .isolated { fill: #ffffff; stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 3 4; }
-    .absent-box { fill: #ffffff; stroke: #b91c1c; stroke-width: 1.7; stroke-dasharray: 7 5; }
-    .edge { fill: none; stroke: #52643f; stroke-width: 1.5; marker-end: url(#plant-arrow-flow); }
-    .data-edge { fill: none; stroke: #0369a1; stroke-width: 1.5; marker-end: url(#plant-arrow-data); }
-    .barrier { stroke: #b91c1c; stroke-width: 4; }
-    .marker-flow { fill: #52643f; }
-    .marker-data { fill: #0369a1; }
-    .corner { fill: none; stroke: #52643f; stroke-width: 1.8; }
-    .divider { stroke: #64748b; stroke-width: 1.2; stroke-dasharray: 3 5; }
+    .present-text { fill: #1F6968; }
+    .data-text { fill: #1F3F60; }
+    .conditional-text { fill: #916400; }
+    .optional-text { fill: #58488A; }
+    .absent-text { fill: #743E37; }
+    .package { fill: none; stroke: #1F6968; stroke-width: 1.8; }
+    .candidate { fill: #FCFBF7; stroke: #916400; stroke-width: 1.5; }
+    .foundation { fill: #FCFBF7; stroke: #1F3F60; stroke-width: 1.4; }
+    .isolated { fill: #FCFBF7; stroke: #596A73; stroke-width: 1.4; stroke-dasharray: 3 4; }
+    .absent-box { fill: #FCFBF7; stroke: #743E37; stroke-width: 1.7; stroke-dasharray: 7 5; }
+    .edge { fill: none; stroke: #445630; stroke-width: 1.5; marker-end: url(#plant-arrow-flow); }
+    .data-edge { fill: none; stroke: #1F3F60; stroke-width: 1.5; marker-end: url(#plant-arrow-data); }
+    .barrier { stroke: #743E37; stroke-width: 4; }
+    .marker-flow { fill: #445630; }
+    .marker-data { fill: #1F3F60; }
+    .corner { fill: none; stroke: #445630; stroke-width: 1.8; }
+    .divider { stroke: #596A73; stroke-width: 1.2; stroke-dasharray: 3 5; }
     @media (prefers-color-scheme: dark) {
-      .canvas { fill: #0d1117; }
-      text { fill: #d6dde5; }
-      .subtitle, .small { fill: #9aa7b4; }
-      .present-text { fill: #34d399; }
-      .data-text { fill: #38bdf8; }
-      .conditional-text { fill: #fbbf24; }
-      .optional-text { fill: #c4b5fd; }
-      .absent-text { fill: #f87171; }
-      .candidate, .foundation, .isolated, .absent-box { fill: #111820; }
-      .package { stroke: #34d399; }
-      .candidate { stroke: #fbbf24; }
-      .foundation, .data-edge { stroke: #38bdf8; }
-      .isolated, .divider { stroke: #7d8996; }
-      .absent-box, .barrier { stroke: #f87171; }
-      .edge, .corner { stroke: #87967a; }
-      .marker-flow { fill: #87967a; }
-      .marker-data { fill: #38bdf8; }
+      .canvas { fill: #0D1826; }
+      text { fill: #FAF8F2; }
+      .subtitle, .small { fill: #94A8B8; }
+      .present-text { fill: #4EC6C2; }
+      .data-text { fill: #6FA8DC; }
+      .conditional-text { fill: #EADBB9; }
+      .optional-text { fill: #A99BE0; }
+      .absent-text { fill: #E0867B; }
+      .candidate, .foundation, .isolated, .absent-box { fill: #142336; }
+      .package { stroke: #4EC6C2; }
+      .candidate { stroke: #EADBB9; }
+      .foundation, .data-edge { stroke: #6FA8DC; }
+      .isolated, .divider { stroke: #94A8B8; }
+      .absent-box, .barrier { stroke: #E0867B; }
+      .edge, .corner { stroke: #8FA676; }
+      .marker-flow { fill: #8FA676; }
+      .marker-data { fill: #6FA8DC; }
     }
   </style>
   <defs>
