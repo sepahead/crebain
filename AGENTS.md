@@ -244,6 +244,9 @@ Use self-contained SVGs, concise alt text, an adjacent text alternative, and dir
 Inspect normal and enlarged renders, including mobile where relevant.
 A scalable file does not prove that every host application supports interactive zoom.
 
+Pair README figures in `<picture>` light and dark SVGs with subtle hairline borders and no thick left-side vertical accent bars. Keep the `assets/zoom.svg` zoom button aligned and verify with `bun run check:docs-visuals` and `python3 scripts/zoom_figures.py --check`.
+Use the warm parchment light palette (`#F7F3E9` canvas, `#FCFBF7` card, `#EFE9DB` surface, `#D2E0E2` rule, `#2C3E50` ink, `#1F3F60`/`#1F6968`/`#916400`/`#743E37`/`#187052` accents) and the midnight sapphire dark palette (`#0D1826` canvas, `#142336` card, `#1B2E43` surface, `#2C435D` rule, `#FAF8F2` ink, `#6FA8DC`/`#4EC6C2`/`#E5BA48`/`#E0867B`/`#4BD19E` accents).
+
 Update the smallest owning document set.
 Keep README, agent guides, contributing/security instructions, `docs/`, model/ROS guides, and executable workflows consistent when their contracts change.
 Register changed Markdown/diagram coverage in `docs/markdown-visual-coverage.json`.
