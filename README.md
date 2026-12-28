@@ -85,7 +85,10 @@ No model weights ship with CREBAIN.
 
 ## One world, explicit observations
 
-![City state, actual observations, and independently reconstructed branches](assets/diagrams/native-environment.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/native-environment-dark.svg">
+  <img alt="City state, actual observations, and independently reconstructed branches" src="assets/diagrams/native-environment.svg">
+</picture>
 
 <a href="https://raw.githubusercontent.com/sepahead/crebain/main/assets/figures/native-environment.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
@@ -176,7 +179,10 @@ Current native cases use explicit network and scene inputs. They do not establis
 
 ### NCP 2 simulation and closed loop
 
-![CREBAIN loop host with NCP 2 controller and world sessions](assets/diagrams/native-ncp-simulation.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/native-ncp-simulation-dark.svg">
+  <img alt="CREBAIN loop host with NCP 2 controller and world sessions" src="assets/diagrams/native-ncp-simulation.svg">
+</picture>
 
 <a href="https://raw.githubusercontent.com/sepahead/crebain/main/assets/figures/native-ncp-simulation.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 

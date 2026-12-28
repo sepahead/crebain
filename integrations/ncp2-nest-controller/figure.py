@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw the distance of each drone from its target over time, from the NEST loop evidence.
 
-    python3 figure.py EVIDENCE_DIR OUTPUT.svg
+    python3 figure.py [--theme light|dark] EVIDENCE_DIR OUTPUT.svg
 
 Three panels: one network with one drone, and the two worlds of three networks with five drones.
 Standard library only. The colors are the first three slots of a validated categorical palette;
@@ -10,14 +10,36 @@ each line also carries its drone's name, and each legend gives the final distanc
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
-import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-COLORS = ["#1F3F60", "#743E37", "#1F6968"]  # canonical Bagh-e Sepahr: lapis, pomegranate, turquoise
-INK, MUTED, GRID = "#2C3E50", "#596A73", "#D2E0E2"
+THEMES = {
+    "light": {
+        "colors": ["#1F3F60", "#743E37", "#1F6968"],  # canonical Bagh-e Sepahr: lapis, pomegranate, turquoise
+        "ink": "#2C3E50",
+        "muted": "#596A73",
+        "grid": "#D2E0E2",
+        "canvas": "#F7F3E9",
+        "panel": "#FFFFFF",
+        "border": "#D2E0E2",
+        "heading": "#1F3F60",
+        "label": "#1F3F60",
+    },
+    "dark": {
+        "colors": ["#6FA8DC", "#E0867B", "#4EC6C2"],  # NCP Midnight Prussian Sapphire
+        "ink": "#D2DEE6",
+        "muted": "#94A8B8",
+        "grid": "#1D3047",
+        "canvas": "#0D1826",
+        "panel": "#111E2F",
+        "border": "#2C435D",
+        "heading": "#FAF8F2",
+        "label": "#6FA8DC",
+    },
+}
 WIDTH, HEIGHT = 1160, 495
 PANEL_W, PANEL_H, TOP, LEFT0, GAP = 300, 230, 150, 82, 78
 Y_MAX, T_MAX = 16.0, 12.0
@@ -46,21 +68,22 @@ def series(summary: dict, rows: list[dict], world: int, tick_s: float) -> list[t
     return out
 
 
-def panel(x0: float, title: str, subtitle: str, lines) -> list[str]:
+def panel(x0: float, title: str, subtitle: str, lines, theme: dict[str, object]) -> list[str]:
+    colors = theme["colors"]
     sx = lambda t: x0 + t / T_MAX * PANEL_W
     sy = lambda d: TOP + PANEL_H - d / Y_MAX * PANEL_H
-    svg = [f'<rect x="{x0}" y="{TOP}" width="{PANEL_W}" height="{PANEL_H}" fill="#FFFFFF" stroke="#D2E0E2"/>']
+    svg = [f'<rect x="{x0}" y="{TOP}" width="{PANEL_W}" height="{PANEL_H}" fill="{theme["panel"]}" stroke="{theme["border"]}"/>']
     svg.append(f'<text class="label" x="{x0}" y="{TOP - 44}">{escape(title)}</text>')
     svg.append(f'<text class="small" x="{x0}" y="{TOP - 22}">{escape(subtitle)}</text>')
     for d in (4, 8, 12):
-        svg.append(f'<line x1="{x0}" x2="{x0 + PANEL_W}" y1="{sy(d):.1f}" y2="{sy(d):.1f}" stroke="{GRID}"/>')
+        svg.append(f'<line x1="{x0}" x2="{x0 + PANEL_W}" y1="{sy(d):.1f}" y2="{sy(d):.1f}" stroke="{theme["grid"]}"/>')
     for d in (0, 4, 8, 12, 16):
         unit = " m" if d == 16 else ""
         svg.append(f'<text class="tick" x="{x0 - 8}" y="{sy(d) + 4:.1f}" text-anchor="end">{d}{unit}</text>')
     for t in (0, 4, 8, 12):
         unit = " s" if t == 12 else ""
         svg.append(f'<text class="tick" x="{sx(t):.1f}" y="{TOP + PANEL_H + 20}" text-anchor="middle">{t}{unit}</text>')
-    for color, (name, points, final) in zip(COLORS, lines):
+    for color, (name, points, final) in zip(colors, lines):
         step = max(1, len(points) // 150)
         kept = points[::step] + [points[-1]]
         path = " ".join(f"{sx(t):.1f},{sy(d):.1f}" for t, d in kept)
@@ -69,7 +92,7 @@ def panel(x0: float, title: str, subtitle: str, lines) -> list[str]:
     for distance, name in sorted(((points[0][1], name) for name, points, _ in lines), reverse=True):
         svg.append(f'<text class="name" x="{sx(0) + 8:.1f}" y="{sy(distance) - 6:.1f}">{escape(name)}</text>')
     # Legend under the panel: color, name, final distance. One line needs no swatch.
-    for row, (color, (name, _, final)) in enumerate(zip(COLORS, lines)):
+    for row, (color, (name, _, final)) in enumerate(zip(colors, lines)):
         y = TOP + PANEL_H + 46 + row * 20
         text = f"{escape(name)}: {final * 100:.1f} cm from its target at 12 s"
         if len(lines) == 1:
@@ -81,7 +104,12 @@ def panel(x0: float, title: str, subtitle: str, lines) -> list[str]:
 
 
 def main() -> None:
-    evidence, output = Path(sys.argv[1]), Path(sys.argv[2])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--theme", choices=("light", "dark"), default="light")
+    parser.add_argument("evidence", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    evidence, output, theme = args.evidence, args.output, THEMES[args.theme]
     one, one_rows = load(evidence, "one-network-one-drone")
     many, many_rows = load(evidence, "three-networks-five-drones")
     tick_s = one["tick_ms"] / 1000
@@ -101,14 +129,14 @@ def main() -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">',
         '  <title id="title">NEST networks fly CREBAIN drones to their targets over NCP 2</title>',
         f'  <desc id="desc">{escape(desc)}</desc>',
-        f"  <defs><style>text{{font-family:'Source Sans Pro','Source Sans 3',Arial,Helvetica,sans-serif;fill:{INK}}} .heading{{font-size:25px;font-weight:700;fill:#1F3F60}}"
-        f".label{{font-size:18px;font-weight:700;fill:#1F3F60}}.body{{font-size:16px}}.small{{font-size:14px}}.tick{{font-size:13px;fill:{MUTED}}}.name{{font-size:13px}}</style></defs>",
-        f'  <rect width="{WIDTH}" height="{HEIGHT}" rx="20" fill="#F7F3E9" stroke="#D2E0E2" stroke-width="1.5"/>',
+        f"  <defs><style>text{{font-family:'Source Sans Pro','Source Sans 3',Arial,Helvetica,sans-serif;fill:{theme['ink']}}} .heading{{font-size:25px;font-weight:700;fill:{theme['heading']}}}"
+        f".label{{font-size:18px;font-weight:700;fill:{theme['label']}}}.body{{font-size:16px}}.small{{font-size:14px}}.tick{{font-size:13px;fill:{theme['muted']}}}.name{{font-size:13px}}</style></defs>",
+        f'  <rect width="{WIDTH}" height="{HEIGHT}" rx="20" fill="{theme["canvas"]}" stroke="{theme["border"]}" stroke-width="1.5"/>',
         '  <text class="heading" x="40" y="48">NEST networks fly CREBAIN drones to their targets over NCP 2</text>',
         '  <text class="body" x="40" y="77">Distance of each drone\'s true position from its target, in meters, over seconds of simulated time</text>',
     ]
     for index, (title, subtitle, lines) in enumerate(panels):
-        svg += ["  " + line for line in panel(LEFT0 + index * (PANEL_W + GAP), title, subtitle, lines)]
+        svg += ["  " + line for line in panel(LEFT0 + index * (PANEL_W + GAP), title, subtitle, lines, theme)]
     svg.append("</svg>")
     output.write_text("\n".join(svg) + "\n")
 

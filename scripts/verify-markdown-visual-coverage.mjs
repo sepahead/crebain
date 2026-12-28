@@ -220,7 +220,7 @@ function collectDiagramAssets(
 function adjacentTextAlternative(source, reference) {
   const window = maskNonRenderedMarkdown(source)
     .slice(reference.end, reference.end + 2000)
-    .replace(/^\s*(?:<\/(?:p|div|figure)>\s*)*/i, '')
+    .replace(/^\s*(?:<\/(?:p|div|figure|picture)>\s*)*/i, '')
     .replace(
       /^(?:<p\b[^>]*>\s*)?<a\s+href="[^"]+"><img\s+src="(?:\.\.\/)*assets\/zoom\.svg"\s+alt="Zoom in"\s+width="100"\s+height="28"><\/a>(?:\s*<\/p>)?\s*/i,
       ''
@@ -229,7 +229,7 @@ function adjacentTextAlternative(source, reference) {
   const nextHeading = window.search(/\n#{1,6}\s+/)
   const boundaries = [nextImage, nextHeading].filter((index) => index >= 0)
   const section = window.slice(0, boundaries.length > 0 ? Math.min(...boundaries) : undefined)
-  const afterWrapper = section.replace(/^\s*(?:<\/(?:p|div|figure)>\s*)*/i, '')
+  const afterWrapper = section.replace(/^\s*(?:<\/(?:p|div|figure|picture)>\s*)*/i, '')
   const firstBlock = afterWrapper.split(/\n[ \t]*\n/, 1)[0]
   const match = firstBlock.match(/^Text alternative:[ \t]*([\s\S]*?)\s*$/i)
   if (!match) return null
@@ -326,6 +326,10 @@ function validateManifestShape(manifest) {
   )
 }
 
+function lightCounterpart(asset) {
+  return asset.endsWith('-dark.svg') ? `${asset.slice(0, -'-dark.svg'.length)}.svg` : null
+}
+
 export function verifyMarkdownVisualCoverage({
   root = DEFAULT_ROOT,
   manifest = JSON.parse(readFileSync(resolve(root, DEFAULT_MANIFEST), 'utf8')),
@@ -345,6 +349,7 @@ export function verifyMarkdownVisualCoverage({
   assert(stale.length === 0, `manifest lists untracked Markdown: ${stale.join(', ')}`)
 
   const referencedDiagrams = new Set()
+  const referencedDarkVariants = new Set()
   let visualDocuments = 0
   let exemptDocuments = 0
 
@@ -388,11 +393,24 @@ export function verifyMarkdownVisualCoverage({
     const diagramReferences = references.filter((reference) =>
       reference.asset.startsWith('assets/diagrams/')
     )
-    const undeclared = [...actualAssets].filter((asset) => !declaredAssets.has(asset))
+    const imageAssetSet = new Set(diagramReferences.map((reference) => reference.asset))
+    const undeclared = [...actualAssets].filter((asset) => {
+      if (declaredAssets.has(asset)) return false
+      const light = lightCounterpart(asset)
+      return !(light && declaredAssets.has(light) && !imageAssetSet.has(asset))
+    })
     assert(
       undeclared.length === 0,
       `${path} references undeclared diagrams: ${undeclared.join(', ')}`
     )
+    for (const asset of actualAssets) {
+      const light = lightCounterpart(asset)
+      if (light && declaredAssets.has(light) && !imageAssetSet.has(asset)) {
+        assert(pathExists(asset), `${path} references a missing dark visual: ${asset}`)
+        assert(pathIsRegular(asset), `${asset} must be a regular in-repository file`)
+        referencedDarkVariants.add(asset)
+      }
+    }
     for (const rawAsset of entry.visuals) {
       const asset = normalizeRepoPath(rawAsset)
       assert(asset.startsWith('assets/diagrams/'), `${path} uses a non-diagram visual: ${asset}`)
@@ -426,16 +444,17 @@ export function verifyMarkdownVisualCoverage({
     assert(pathIsRegular(asset), `${asset} must be a regular in-repository file`)
   }
 
-  const orphaned = normalizedDiagramAssets.filter((asset) => !referencedDiagrams.has(asset))
+  const coveredDiagrams = new Set([...referencedDiagrams, ...referencedDarkVariants])
+  const orphaned = normalizedDiagramAssets.filter((asset) => !coveredDiagrams.has(asset))
   assert(orphaned.length === 0, `unreferenced diagram assets: ${orphaned.join(', ')}`)
 
-  for (const asset of referencedDiagrams) verifySvgAccessibility(asset, readText(asset))
+  for (const asset of coveredDiagrams) verifySvgAccessibility(asset, readText(asset))
 
   return {
     documents: trackedMarkdown.length,
     visualDocuments,
     exemptDocuments,
-    diagramAssets: referencedDiagrams.size,
+    diagramAssets: coveredDiagrams.size,
   }
 }
 

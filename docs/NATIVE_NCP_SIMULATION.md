@@ -9,7 +9,10 @@ It has three programs:
 
 The programs open no network listener and supply no physical command authority.
 
-![NCP 2 closed loop of controllers and worlds](../assets/diagrams/native-ncp-simulation.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/native-ncp-simulation-dark.svg">
+  <img alt="NCP 2 closed loop of controllers and worlds" src="../assets/diagrams/native-ncp-simulation.svg">
+</picture>
 
 Text alternative: The loop host runs controller programs and world programs, each with its own NCP 2 session over a pipe pair.
 In each step, every controller receives the latest observation and state digest of its drones and returns accelerations.

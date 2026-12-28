@@ -5,7 +5,10 @@ It runs without Engram, Prisoma, Galadriel, NCP, ROS, or the desktop application
 The existing desktop keeps its scheduler and defaults.
 This component is not an installed desktop or NCP environment profile.
 
-![City state, actual observations, and independent reconstructed branches](../assets/diagrams/native-environment.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/native-environment-dark.svg">
+  <img alt="City state, actual observations, and independent reconstructed branches" src="../assets/diagrams/native-environment.svg">
+</picture>
 
 Text alternative: One scene specifies city colliders, meshes, and static Gaussian surfaces.
 The CPU owner advances dynamics, acoustic history, and temperature at explicit ticks.

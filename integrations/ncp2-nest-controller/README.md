@@ -4,7 +4,10 @@
 It lets spiking controllers in NEST fly CREBAIN's simulated drones through the [NCP 2 closed loop](../../docs/NATIVE_NCP_SIMULATION.md): one network with one drone, or several networks with several drones in several worlds.
 It serves one NCP 2 session on its standard input and output.
 
-![NCP 2 closed loop of controllers and worlds](../../assets/diagrams/native-ncp-simulation.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/native-ncp-simulation-dark.svg">
+  <img alt="NCP 2 closed loop of controllers and worlds" src="../../assets/diagrams/native-ncp-simulation.svg">
+</picture>
 
 Text alternative: The loop host runs controller programs, such as this NEST controller, and CREBAIN world programs, each with its own NCP 2 session.
 In each step, every controller receives the latest observation of its drones and returns accelerations, and every world applies them only if they answer its current state.
@@ -88,7 +91,10 @@ So revision 3 changed no step, no observation, and no action of these loops.
 `check.py --evidence` ran from the clean CREBAIN commit `d0a3c28` with NEST 3.10.0 on Python 3.11.15 and the NCP 2 Python SDK of NCP commit `9e0696b`, on an Apple M4 Max with macOS.
 The [evidence](evidence/2026-11-12) holds the summaries, the verification reports, the trajectories of every step, and the environment; [`figure.py`](figure.py) draws the figure from them.
 
-![Distance of each NEST-flown drone from its target over time](../../assets/diagrams/ncp2-nest-loop-distance.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/ncp2-nest-loop-distance-dark.svg">
+  <img alt="Distance of each NEST-flown drone from its target over time" src="../../assets/diagrams/ncp2-nest-loop-distance.svg">
+</picture>
 
 Text alternative: Three line charts show the distance between each drone's true position and its target over 12 seconds of simulated time.
 In each, every drone starts between 7.3 and 15.6 meters away and ends between 1.2 and 2.6 centimeters away.

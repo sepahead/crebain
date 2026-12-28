@@ -188,7 +188,10 @@ It does not reserve 25% of total rotor thrust or remove motor transients.
 
 ### Full moments before collective
 
-![Rotor torque clipping and the collective-thrust cost of retaining yaw](../assets/diagrams/force-attitude-allocation.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/force-attitude-allocation-dark.svg">
+  <img alt="Rotor torque clipping and the collective-thrust cost of retaining yaw" src="../assets/diagrams/force-attitude-allocation.svg">
+</picture>
 
 Text alternative: Rotor reaction torque reaches a fixed cap as thrust rises.
 Nonzero yaw then requires unequal thrust and a lower collective ceiling.
